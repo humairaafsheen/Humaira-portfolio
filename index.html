@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080817">
+  <meta name="description" content="Humaira Afsheen — Aspiring AI/ML Engineer, programmer and creative builder.">
+  <title>Humaira Afsheen | AI/ML Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="neural-canvas"></canvas>
+  <div class="page-glow"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <span class="brand-icon">H<span>.</span></span>
+      <span>HUMAIRA<span class="brand-muted">/DEV</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#studio" class="nav-link">Code Studio</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#playground" class="nav-link">AI Lab</a>
+      <a href="#contact" class="nav-link nav-contact">Let's Connect ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="hero-content reveal">
+        <div class="status-line">
+          <span class="status-dot"></span>
+          CURRENTLY LEARNING & BUILDING
+        </div>
+
+        <p class="eyebrow">HELLO, WORLD. I'M</p>
+
+        <h1>Humaira<br>
+          <span class="gradient-text">Afsheen.</span>
+        </h1>
+
+        <div class="role-line">
+          <span class="role-bracket">[</span>
+          <span id="typedRole">Aspiring AI/ML Engineer</span>
+          <span class="typing-cursor">|</span>
+          <span class="role-bracket">]</span>
+        </div>
+
+        <p class="hero-description">
+          I turn curiosity into code, logic into solutions, and ideas
+          into meaningful digital experiences. Exploring the world of
+          programming, artificial intelligence and machine learning —
+          one project at a time.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="button button-primary">
+            Explore my work <span>↗</span>
+          </a>
+          <a href="https://github.com/humairaafsheen"
+             target="_blank" rel="noopener" class="button button-outline">
+            GitHub profile <span>↗</span>
+          </a>
+        </div>
+
+        <div class="hero-quote">
+          “Turning logic into intelligence, ideas into innovation,
+          and code into meaningful solutions.”
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+        <div class="core-card">
+          <div class="core-top">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="mono">identity.py</span>
+            <span class="core-live">● LIVE</span>
+          </div>
+
+          <div class="terminal-content">
+            <p class="terminal-muted"># defining my journey</p>
+            <p><span class="code-purple">class</span> <span class="code-cyan">Humaira</span>:</p>
+            <p class="indent"><span class="code-purple">role</span> = <span class="code-green">"AIML Student"</span></p>
+            <p class="indent"><span class="code-purple">mindset</span> = <span class="code-green">"Learn. Build. Grow."</span></p>
+            <p class="indent"><span class="code-purple">interests</span> = [</p>
+            <p class="indent2"><span class="code-green">"AI & Machine Learning"</span>,</p>
+            <p class="indent2"><span class="code-green">"Programming"</span>,</p>
+            <p class="indent2"><span class="code-green">"Web Development"</span></p>
+            <p class="indent">]</p>
+            <br>
+            <p><span class="code-cyan">Humaira</span>().<span class="code-purple">build</span>()</p>
+            <p class="terminal-output">>> The journey has just begun. ✦</p>
+          </div>
+
+          <div class="core-bottom">
+            <span> <i class="status-dot"></i> SYSTEM ACTIVE</span>
+            <span>VERSION 01.0</span>
+          </div>
+        </div>
+
+        <div class="floating-chip chip-one">✦ AI / ML</div>
+        <div class="floating-chip chip-two">⌘ CODE</div>
+        <div class="floating-chip chip-three">∞ CREATE</div>
+      </div>
+
+      <a href="#about" class="scroll-cue">
+        <span class="scroll-line"></span>
+        SCROLL TO EXPLORE
+      </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section content-section" id="about">
+      <div class="section-heading reveal">
+        <span class="section-index">01 / INTRODUCTION</span>
+        <h2>More than lines<br>of <span class="gradient-text">code.</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-main glass-card reveal">
+          <span class="card-label">WHO AM I?</span>
+          <h3>A learner with a builder's mindset.</h3>
+          <p>
+            I'm a first-year Bachelor of Engineering student specialising
+            in Artificial Intelligence and Machine Learning. I'm building
+            my foundation in programming while exploring how intelligent
+            technologies can solve real-world problems.
+          </p>
+          <p>
+            I enjoy understanding how things work, experimenting with
+            ideas, and turning what I learn into small practical projects.
+            Every project is an opportunity to improve.
+          </p>
+          <div class="about-signature">Learn. Build. Improve. <span>✦</span></div>
+        </div>
+
+        <div class="about-side glass-card reveal">
+          <span class="card-label">MY DEVELOPMENT PATH</span>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>Programming foundations</strong><small>Python · C · Problem solving</small></div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>Creative development</strong><small>HTML · CSS · JavaScript</small></div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>Exploring intelligence</strong><small>Artificial Intelligence · Machine Learning</small></div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot timeline-pulse"></span>
+              <div><strong>What's next?</strong><small>More experiments. More projects.</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section content-section" id="skills">
+      <div class="section-heading reveal">
+        <span class="section-index">02 / TOOLKIT</span>
+        <h2>Things I <span class="gradient-text">work with.</span></h2>
+        <p class="section-subtitle">My current toolkit and the technologies I'm exploring.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glass-card reveal">
+          <div class="skill-icon">Py</div>
+          <h3>Python</h3>
+          <p>Programming fundamentals and exploring AI/ML.</p>
+          <span class="skill-type">PROGRAMMING</span>
+        </div>
+        <div class="skill-card glass-card reveal">
+          <div class="skill-icon">C</div>
+          <h3>C Programming</h3>
+          <p>Logic building, algorithms and problem solving.</p>
+          <span class="skill-type">PROGRAMMING</span>
+        </div>
+        <div class="skill-card glass-card reveal">
+          <div class="skill-icon">H</div>
+          <h3>HTML</h3>
+          <p>Building the structure of web experiences.</p>
+          <span class="skill-type">WEB DEVELOPMENT</span>
+        </div>
+        <div class="skill-card glass-card reveal">
+          <div class="skill-icon">#</div>
+          <h3>CSS</h3>
+          <p>Layouts, visual styling and responsive interfaces.</p>
+          <span class="skill-type">WEB DEVELOPMENT</span>
+        </div>
+        <div class="skill-card glass-card reveal">
+          <div class="skill-icon">JS</div>
+          <h3>JavaScript</h3>
+          <p>Interactive behaviour and dynamic web pages.</p>
+          <span class="skill-type">WEB DEVELOPMENT</span>
+        </div>
+        <div class="skill-card skill-future glass-card reveal">
+          <div class="skill-icon">✧</div>
+          <h3>AI & Machine Learning</h3>
+          <p>Exploring intelligent systems and machine learning concepts.</p>
+          <span class="skill-type">CURRENT INTEREST</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODE STUDIO -->
+    <section class="section content-section" id="studio">
+      <div class="section-heading reveal">
+        <span class="section-index">03 / CODE STUDIO</span>
+        <h2>A little look <span class="gradient-text">inside.</span></h2>
+        <p class="section-subtitle">Switch between languages and explore my coding mindset.</p>
+      </div>
+
+      <div class="studio-window glass-card reveal">
+        <div class="studio-header">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span class="mono">my-creative-space</span>
+          <span class="studio-status">● READY</span>
+        </div>
+
+        <div class="studio-tabs">
+          <button class="code-tab active" data-code="python">Python</button>
+          <button class="code-tab" data-code="javascript">JavaScript</button>
+          <button class="code-tab" data-code="c">C</button>
+        </div>
+
+        <div class="code-area">
+          <div class="line-numbers" id="lineNumbers">1<br>2<br>3<br>4<br>5<br>6<br>7</div>
+          <pre><code id="codeDisplay"></code></pre>
+        </div>
+
+        <div class="studio-footer">
+          <span>✦ WRITTEN WITH CURIOSITY</span>
+          <button class="copy-button" id="copyCode">Copy code ⧉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section content-section" id="projects">
+      <div class="section-heading reveal">
+        <span class="section-index">04 / SELECTED WORK</span>
+        <h2>Built with logic.<br><span class="gradient-text">Made with purpose.</span></h2>
+        <p class="section-subtitle">A few projects from my learning and development journey.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card glass-card reveal">
+          <div class="project-top">
+            <span class="project-number">01</span>
+            <span class="project-category">WEB DEVELOPMENT</span>
+          </div>
+          <div class="project-art calculator-art">
+            <div class="mini-calculator">
+              <div class="calc-display">128 + 64</div>
+              <div class="calc-result">192</div>
+              <div class="calc-keys"><i>AC</i><i>±</i><i>%</i><i class="key-purple">÷</i><i>7</i><i>8</i><i>9</i><i class="key-purple">×</i></div>
+            </div>
+          </div>
+          <h3>Modern Calculator V2</h3>
+          <p>A modern web-based calculator for essential mathematical operations, built with an interactive and responsive interface.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span></div>
+          <a href="https://github.com/humairaafsheen/Modern-calc-V2" target="_blank" rel="noopener" class="project-link">Explore repository <span>↗</span></a>
+        </article>
+
+        <article class="project-card glass-card reveal">
+          <div class="project-top">
+            <span class="project-number">02</span>
+            <span class="project-category">PROGRAMMING</span>
+          </div>
+          <div class="project-art code-art">
+            <div class="code-art-lines">
+              <span><b>#include</b> &lt;stdio.h&gt;</span>
+              <span><b>int</b> main() {</span>
+              <span class="art-indent">printf(<em>"Keep learning!"</em>);</span>
+              <span class="art-indent"><b>return</b> 0;</span>
+              <span>}</span>
+            </div>
+          </div>
+          <h3>C Programming | HackerRank</h3>
+          <p>A collection of C programming practice solutions focused on programming fundamentals, algorithms and problem-solving.</p>
+          <div class="project-tags"><span>C</span><span>Algorithms</span><span>Problem Solving</span></div>
+          <a href="https://github.com/humairaafsheen/C--programming--HackerRank" target="_blank" rel="noopener" class="project-link">Explore repository <span>↗</span></a>
+        </article>
+
+        <article class="project-card glass-card reveal">
+          <div class="project-top">
+            <span class="project-number">03</span>
+            <span class="project-category">ACADEMIC WORK</span>
+          </div>
+          <div class="project-art lab-art">
+            <div class="lab-symbol">⌘</div>
+            <div class="lab-caption">PROGRAMMING<br>FOR PROBLEM SOLVING</div>
+          </div>
+          <h3>Programming for Problem Solving | Lab</h3>
+          <p>A collection of PPS laboratory programs and practical exercises from my programming learning journey.</p>
+          <div class="project-tags"><span>C</span><span>Programming</span><span>Lab Work</span></div>
+          <a href="https://github.com/humairaafsheen/PPS-LAB" target="_blank" rel="noopener" class="project-link">Explore repository <span>↗</span></a>
+        </article>
+
+      </div>
+
+      <div class="github-more reveal">
+        <span>Want to explore more?</span>
+        <a href="https://github.com/humairaafsheen" target="_blank" rel="noopener">Visit my GitHub profile ↗</a>
+      </div>
+    </section>
+
+    <!-- AI LAB -->
+    <section class="section content-section" id="playground">
+      <div class="section-heading reveal">
+        <span class="section-index">05 / INTERACTIVE EXPERIMENT</span>
+        <h2>Inside a tiny <span class="gradient-text">neuron.</span></h2>
+        <p class="section-subtitle">Experiment with a simple artificial neuron and see how its output changes.</p>
+      </div>
+
+      <div class="neuron-panel glass-card reveal">
+        <div class="neuron-info">
+          <span class="card-label">NEURAL NETWORK PLAYGROUND</span>
+          <h3>One input.<br>One tiny decision.</h3>
+          <p>
+            This simplified neuron uses an input, a weight and a bias.
+            A sigmoid activation function converts the result into an
+            output between 0 and 1.
+          </p>
+
+          <label class="slider-label" for="inputRange">
+            Input value <strong id="inputValue">0.50</strong>
+          </label>
+          <input type="range" id="inputRange" min="0" max="1" step="0.01" value="0.5">
+
+          <label class="slider-label" for="weightRange">
+            Weight <strong id="weightValue">1.00</strong>
+          </label>
+          <input type="range" id="weightRange" min="-5" max="5" step="0.1" value="1">
+
+          <label class="slider-label" for="biasRange">
+            Bias <strong id="biasValue">0.00</strong>
+          </label>
+          <input type="range" id="biasRange" min="-5" max="5" step="0.1" value="0">
+        </div>
+
+        <div class="neuron-visual">
+          <div class="neuron-flow">
+            <div class="neuron-node input-node">
+              <span>INPUT</span>
+              <strong id="diagramInput">0.50</strong>
+            </div>
+            <div class="flow-line"><span></span></div>
+            <div class="neuron-node central-node">
+              <span>Σ + σ</span>
+              <strong>AI</strong>
+            </div>
+            <div class="flow-line"><span></span></div>
+            <div class="neuron-node output-node">
+              <span>OUTPUT</span>
+              <strong id="outputValue">0.62</strong>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <span>ACTIVATION FUNCTION</span>
+            <code>σ(x) = 1 / (1 + e<sup>-x</sup>)</code>
+            <div class="formula-result">Weighted sum: <strong id="weightedSum">0.50</strong></div>
+          </div>
+          <p class="experiment-note">✦ Move the sliders to experiment with the neuron.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section content-section contact-section" id="contact">
+      <div class="contact-card glass-card reveal">
+        <span class="section-index">06 / START A CONVERSATION</span>
+        <p class="contact-overline">HAVE AN IDEA?</p>
+        <h2>Let's build something<br><span class="gradient-text">meaningful.</span></h2>
+        <p class="contact-description">
+          Open to learning, sharing ideas, collaborating on projects,
+          and connecting with people who love technology.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:humairaafsheen3@gmail.com" class="button button-primary">Send me an email ↗</a>
+          <a href="https://github.com/humairaafsheen" target="_blank" rel="noopener" class="button button-outline">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="footer-brand">H<span>.</span></a>
+    <p>Designed with curiosity. Developed with code.</p>
+    <span>© <span id="year"></span> HUMAIRA AFSHEEN</span>
+  </footer>
+
+  <div class="interaction-toast" id="interactionToast">✦ Nice keystroke.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
