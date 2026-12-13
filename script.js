@@ -282,8 +282,7 @@ function typeRole() {
   setTimeout(typeRole, deleting ? 35 : 75);
 }
 
-setTimeout(typeRole, 1200);
-
+setTimeout(typeRole, 1700);
 
 // 10. CODE STUDIO
 
