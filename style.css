@@ -1101,6 +1101,64 @@ input[type="range"] {
   transform: translateY(0);
 }
 
+/* HERO — SOFT INTRO ANIMATION */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content.reveal.visible .status-line {
+  animation: heroFadeUp 0.65s ease both 0.05s;
+}
+
+.hero-content.reveal.visible .eyebrow {
+  animation: heroFadeUp 0.65s ease both 0.2s;
+}
+
+.hero-content.reveal.visible h1 {
+  animation: heroFadeUp 0.8s ease both 0.4s;
+}
+
+.hero-content.reveal.visible .role-line {
+  animation: heroFadeUp 0.7s ease both 0.9s;
+}
+
+.hero-content.reveal.visible .hero-description {
+  animation: heroFadeUp 0.7s ease both 1.2s;
+}
+
+.hero-content.reveal.visible .hero-buttons {
+  animation: heroFadeUp 0.7s ease both 1.5s;
+}
+
+.hero-content.reveal.visible .hero-quote {
+  animation: heroFadeUp 0.7s ease both 1.8s;
+}
+
+/* TERMINAL CARD — SLIDE IN */
+
+@keyframes heroCardEnter {
+  from {
+    opacity: 0;
+    translate: 35px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hero-visual.reveal.visible .core-card {
+  animation: heroCardEnter 0.9s ease-out 0.25s both;
+}
+
 /* MOUSE AND KEYBOARD EFFECTS */
 
 .mouse-spark, .click-ripple {
