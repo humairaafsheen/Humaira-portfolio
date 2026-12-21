@@ -4,115 +4,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fbf6f1">
-  <meta name="description" content="Humaira Afsheen — engineering student exploring programming, AI and machine learning.">
   <title>Humaira Afsheen | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="grain"></div>
-  <div class="cursor-halo" id="cursorHalo"></div>
-  <div class="scroll-meter" id="scrollMeter"></div>
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+  <div class="starfield"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="progress-line" id="progressLine"></div>
 
-  <header class="topbar">
-    <a class="monogram" href="#home">h<span>.</span>a</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="mainNav">
+  <header class="site-header">
+    <a class="brand" href="#home">h<span>.</span>a</a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <nav id="siteNav">
       <a href="#about">About</a>
-      <a href="#toolkit">Toolkit</a>
+      <a href="#skills">Toolkit</a>
       <a href="#journey">Journey</a>
-      <a href="#projects">Selected work</a>
-      <a class="nav-pill" href="#contact">Let's connect ↗</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Let's connect ↗</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero page-width" id="home">
-      <div class="hero-copy reveal">
-        <div class="hello-line"><span>✳</span> A LITTLE HELLO FROM MY CORNER OF THE INTERNET</div>
-        <p class="hero-kicker">I'M LEARNING TO MAKE IDEAS <em>REAL.</em></p>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-content reveal">
+        <p class="eyebrow">● A LITTLE HELLO FROM MY CORNER OF THE INTERNET</p>
+        <p class="hero-pretitle">I'M LEARNING TO MAKE IDEAS <em>REAL.</em></p>
 
-        <div class="name-wrap">
-          <span class="name-deco deco-a">✦</span>
-          <span class="name-deco deco-b">✧</span>
-          <h1>HUMAIRA<br><span>AFSHEEN</span></h1>
+        <div class="name-stage">
+          <span class="name-orbit orbit-a"></span>
+          <span class="name-orbit orbit-b"></span>
+          <span class="name-spark spark-a">✦</span>
+          <h1 class="hero-name">
+            <span>HUMAIRA</span>
+            <span>AFSHEEN</span>
+          </h1>
+          <span class="name-light"></span>
           <span class="name-underline"></span>
         </div>
 
-        <p class="hero-mantra">Learning. Building. Becoming.</p>
-        <p class="hero-intro">
+        <p class="hero-tagline">Learning. <b>Building.</b> Becoming.</p>
+        <p class="hero-description">
           A first-year engineering student exploring programming,
           artificial intelligence and machine learning — one curious
           experiment at a time.
         </p>
 
-        <div class="hero-buttons">
-          <a class="button-main" href="#projects">Explore my work ↗</a>
-          <a class="quiet-link" href="#about">A little about me ↓</a>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work ↗</a>
+          <a class="text-link" href="#about">A little about me ↓</a>
         </div>
-
-        <div class="hero-footnote">
-          <span>AI / ML EXPLORER</span><i></i>
-          <span>DEVELOPER IN PROGRESS</span>
-        </div>
+        <div class="hero-meta">AI / ML EXPLORER <i></i> DEVELOPER IN PROGRESS</div>
       </div>
 
-      <div class="hero-composition reveal">
-        <div class="composition-label label-top">IDEAS, IN THEIR EARLY STAGES ✳</div>
-        <div class="paper-sheet sheet-back"></div>
-        <div class="paper-sheet sheet-front">
-          <div class="sheet-stamp">THE<br>MAKING<br>OF IDEAS</div>
-          <div class="sun-disc"></div>
-          <div class="orbit orbit-1"></div>
-          <div class="orbit orbit-2"></div>
-          <div class="orbit orbit-3"></div>
-          <span class="orbit-pearl pearl-1"></span>
-          <span class="orbit-pearl pearl-2"></span>
-          <div class="sheet-bottom">
-            <span>CURIOUS BY NATURE</span>
-            <span>VOL. 01 — 2026</span>
-          </div>
+      <div class="hero-visual reveal">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-orbit orbit-three"></div>
+        <div class="core-glass">
+          <div class="core-top"><span>PERSONAL.EXE</span><span>● ONLINE</span></div>
+          <div class="core-symbol">✳</div>
+          <div class="core-caption">CURIOSITY<br><strong>IN MOTION</strong></div>
+          <div class="core-bottom"><span>IDEAS → EXPERIMENTS</span><span>2026</span></div>
         </div>
-        <div class="float-note note-code">
-          <span>01 / THOUGHT</span><b>what if?</b>
-        </div>
-        <div class="float-note note-build">
-          <span>02 / ACTION</span><b>let's build.</b>
-        </div>
-        <div class="little-flower">✿</div>
-        <div class="composition-label label-bottom">A WORK IN PROGRESS — JUST LIKE ME.</div>
+        <span class="float-chip chip-thought">01 / THINK <b>what if?</b></span>
+        <span class="float-chip chip-build">02 / BUILD <b>let's try.</b></span>
+        <span class="visual-star star-one">✦</span>
+        <span class="visual-star star-two">✧</span>
+        <span class="visual-note">A MIND FULL OF<br>OPEN TABS.</span>
       </div>
-      <div class="hero-scroll"><span>SCROLL A LITTLE</span><b></b><span>01 / 07</span></div>
+      <div class="hero-scroll">SCROLL TO EXPLORE ━━━━━</div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section page-width about-section" id="about">
-      <div class="section-side reveal">
-        <span class="section-no">01 — THE PERSON</span>
-        <span class="side-line"></span>
-        <span class="side-note">A LITTLE ABOUT ME</span>
-      </div>
-      <div class="about-content">
-        <div class="section-heading reveal">
+    <section class="content-section section-wrap" id="about">
+      <div class="section-index">01 / THE PERSON <i></i> ABOUT ME</div>
+      <div class="section-main">
+        <div class="section-title reveal">
           <p class="eyebrow">BEHIND THE KEYBOARD</p>
           <h2>Curiosity is where<br>my <em>story begins.</em></h2>
         </div>
-        <div class="about-layout">
-          <div class="about-quote reveal">
+        <div class="about-grid">
+          <div class="quote-panel reveal">
             <span class="quote-mark">“</span>
             <p>I’m Humaira — learning how to turn small ideas into things that work, matter, and make someone's day a little easier.</p>
-            <span class="quote-sign">HUMAIRA AFSHEEN <i>✳</i></span>
+            <span class="signature">HUMAIRA AFSHEEN ✳</span>
           </div>
-          <div class="about-detail reveal">
+          <div class="about-copy reveal">
             <p>I'm building my foundation in programming while exploring the possibilities of AI and machine learning. I believe the best way to learn is to try, make mistakes, ask better questions and build again.</p>
             <p>Every project is a new chance to understand something a little more deeply.</p>
-            <div class="tiny-facts">
+            <div class="mini-values">
               <div><b>01</b><span>Explore<br>new ideas</span></div>
               <div><b>02</b><span>Build<br>with purpose</span></div>
               <div><b>03</b><span>Grow<br>every day</span></div>
@@ -122,232 +105,165 @@
       </div>
     </section>
 
-    <!-- TOOLKIT -->
-    <section class="section page-width toolkit-section" id="toolkit">
-      <div class="section-heading centered reveal">
-        <p class="eyebrow">02 — WHAT I'M WORKING WITH</p>
-        <h2>My little <em>toolbox.</em></h2>
-        <p class="section-subtitle">A growing collection of languages, tools and concepts.</p>
-      </div>
-      <div class="toolbox-layout">
-        <div class="toolbox-note reveal">
-          <span class="note-star">✳</span>
-          <p>Not claiming mastery.<br><em>Just showing up to learn.</em></p>
-          <span class="note-caption">CURRENTLY IN MY TOOLKIT</span>
+    <section class="content-section section-wrap" id="skills">
+      <div class="section-index">02 / WHAT I'M WORKING WITH <i></i> TOOLKIT</div>
+      <div class="section-main">
+        <div class="section-title centered reveal">
+          <p class="eyebrow">WHAT I'M WORKING WITH</p>
+          <h2>My growing <em>toolkit.</em></h2>
+          <p class="section-subtitle">A collection of languages, tools and concepts I'm learning through practice.</p>
         </div>
-        <div class="tool-cloud reveal">
-          <div class="tool-chip chip-python"><span class="tool-symbol">Py</span><div><b>Python</b><small>Programming foundations</small></div><i>LEARNING</i></div>
-          <div class="tool-chip chip-c"><span class="tool-symbol">C</span><div><b>C</b><small>Logic & problem solving</small></div><i>PRACTISING</i></div>
-          <div class="tool-chip chip-html"><span class="tool-symbol">⌘</span><div><b>HTML</b><small>Web structure</small></div><i>BUILDING</i></div>
-          <div class="tool-chip chip-css"><span class="tool-symbol">✳</span><div><b>CSS</b><small>Styling & layouts</small></div><i>BUILDING</i></div>
-          <div class="tool-chip chip-js"><span class="tool-symbol">JS</span><div><b>JavaScript</b><small>Interactive experiences</small></div><i>EXPLORING</i></div>
-          <div class="tool-chip chip-ml"><span class="tool-symbol">AI</span><div><b>Machine Learning</b><small>Intelligent systems</small></div><i>EXPLORING</i></div>
+        <div class="skills-grid reveal">
+          <div class="skill"><b>Py</b><span><strong>Python</strong><small>Programming foundations</small></span></div>
+          <div class="skill"><b>C</b><span><strong>C</strong><small>Logic & problem solving</small></span></div>
+          <div class="skill"><b>⌘</b><span><strong>HTML</strong><small>Web structure</small></span></div>
+          <div class="skill"><b>✳</b><span><strong>CSS</strong><small>Styling & layouts</small></span></div>
+          <div class="skill"><b>JS</b><span><strong>JavaScript</strong><small>Interactive experiences</small></span></div>
+          <div class="skill"><b>AI</b><span><strong>Machine Learning</strong><small>Currently exploring</small></span></div>
         </div>
       </div>
     </section>
 
-    <!-- GITHUB JOURNEY -->
-    <section class="section page-width journey-section" id="journey">
-      <div class="section-side reveal">
-        <span class="section-no">03 — THE LITTLE WINS</span>
-        <span class="side-line"></span>
-        <span class="side-note">MY JOURNEY</span>
-      </div>
-      <div class="journey-content">
-        <div class="section-heading reveal">
+    <section class="content-section section-wrap" id="journey">
+      <div class="section-index">03 / THE LITTLE WINS <i></i> MY JOURNEY</div>
+      <div class="section-main">
+        <div class="section-title reveal">
           <p class="eyebrow">A RECORD OF SHOWING UP</p>
-          <h2>Progress looks good<br>in <em>every shade.</em></h2>
-          <p class="section-subtitle">My public GitHub activity, turned into a little landscape of consistency.</p>
+          <h2>Every commit is<br>a step <em>forward.</em></h2>
+          <p class="section-subtitle">My public GitHub activity, one day and one little square at a time.</p>
         </div>
-        <div class="activity-board reveal">
-          <div class="activity-head">
-            <div>
-              <span class="micro-label">GITHUB / CONTRIBUTION JOURNEY</span>
-              <h3>Little squares. Big learning curve.</h3>
-            </div>
-            <a href="https://github.com/humairaafsheen" target="_blank" rel="noopener">Open GitHub ↗</a>
+
+        <div class="github-panel reveal">
+          <div class="panel-heading">
+            <div><span class="micro-label">GITHUB / CONTRIBUTION JOURNEY</span><h3>Consistency, in pixels.</h3></div>
+            <a href="https://github.com/humairaafsheen" target="_blank">Open GitHub ↗</a>
           </div>
-          <div class="activity-stats">
+          <div class="github-stats">
             <div><strong id="contributionTotal">—</strong><span>CONTRIBUTIONS · 12 MONTHS</span></div>
             <div><strong id="activeDays">—</strong><span>DAYS ACTIVE</span></div>
-            <div class="activity-caption">LEARN <b>✳</b> BUILD <b>✳</b> REPEAT</div>
           </div>
-          <div class="heatmap-shell">
+          <div class="graph-scroll">
             <div class="month-labels" id="monthLabels"></div>
-            <div class="heatmap" id="heatmap" role="group" aria-label="GitHub contribution activity"></div>
-            <div class="heatmap-tooltip" id="heatmapTooltip"></div>
+            <div class="contribution-grid" id="contributionGrid"></div>
+            <div class="graph-tooltip" id="graphTooltip"></div>
           </div>
-          <div class="heatmap-foot">
-            <span id="activityStatus">Fetching public contribution activity…</span>
-            <span class="legend">LESS <i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> MORE</span>
+          <div class="graph-footer">
+            <span id="graphStatus">Loading GitHub activity…</span>
+            <span class="graph-legend">LESS <i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> MORE</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MINDSET -->
-    <section class="section page-width process-section" id="process">
-      <div class="section-heading reveal">
-        <p class="eyebrow">04 — HOW I THINK</p>
-        <h2>A work in progress,<br><em>by design.</em></h2>
-      </div>
-      <div class="process-layout">
-        <div class="process-intro reveal">
-          <span class="process-asterisk">✳</span>
-          <p>My favourite part of creating is the process: the tiny discoveries, the debugging, the “oh, now I get it” moments.</p>
-          <span class="micro-label">A SMALL PEEK INTO MY MINDSET</span>
+    <section class="content-section section-wrap" id="mindset">
+      <div class="section-index">04 / HOW I THINK <i></i> MY MINDSET</div>
+      <div class="section-main">
+        <div class="section-title reveal">
+          <p class="eyebrow">SMALL STEPS, REAL PROGRESS</p>
+          <h2>A work in progress,<br><em>by design.</em></h2>
         </div>
-        <div class="code-paper reveal">
-          <div class="code-paper-top"><span>humaira / mindset.js</span><span class="paper-status">● IN PROGRESS</span></div>
-          <div class="code-tabs">
-            <button class="code-tab active" data-file="profile">profile.js</button>
-            <button class="code-tab" data-file="learning">learning.py</button>
-            <button class="code-tab" data-file="vision">vision.txt</button>
+        <div class="mindset-layout">
+          <div class="mindset-copy reveal">
+            <span class="mindset-star">✳</span>
+            <p>My favourite part of creating is the process: the tiny discoveries, the debugging, the “oh, now I get it” moments.</p>
           </div>
-          <pre id="codeContent"></pre>
-          <div class="code-paper-bottom"><span>MADE OF QUESTIONS & CURIOSITY</span><span>✳</span></div>
+          <div class="code-window reveal">
+            <div class="code-header">humaira / mindset.js <span>● IN PROGRESS</span></div>
+            <div class="code-tabs">
+              <button class="code-tab active" data-file="profile">profile.js</button>
+              <button class="code-tab" data-file="learning">learning.py</button>
+              <button class="code-tab" data-file="vision">vision.txt</button>
+            </div>
+            <pre id="codeContent"></pre>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section page-width projects-section" id="projects">
-      <div class="projects-heading">
-        <div class="section-heading reveal">
-          <p class="eyebrow">05 — SELECTED WORK</p>
-          <h2>Things I've<br><em>put into the world.</em></h2>
+    <section class="content-section section-wrap" id="projects">
+      <div class="section-index">05 / SELECTED WORK <i></i> PROJECTS</div>
+      <div class="section-main">
+        <div class="projects-heading">
+          <div class="section-title reveal">
+            <p class="eyebrow">THINGS I'VE PUT INTO THE WORLD</p>
+            <h2>Built with logic.<br><em>Made with purpose.</em></h2>
+          </div>
         </div>
-        <p class="projects-aside reveal">A few steps from practice to building. Each one taught me something new.</p>
-      </div>
 
-      <div class="project-showcase">
-        <article class="project-feature reveal">
-          <div class="project-art art-calculator">
-            <span class="art-index">01 / WEB DEVELOPMENT</span>
-            <div class="calc-window">
-              <div class="calc-top"><i></i><i></i><i></i><span>modern.calc</span></div>
-              <div class="calc-display">128 <small>× 2</small><b>256</b></div>
-              <div class="calc-pad">
-                <i>AC</i><i>±</i><i>%</i><i class="operator">÷</i>
-                <i>7</i><i>8</i><i>9</i><i class="operator">×</i>
-                <i>4</i><i>5</i><i>6</i><i class="operator">−</i>
-                <i>1</i><i>2</i><i>3</i><i class="operator">+</i>
-                <i class="zero">0</i><i>.</i><i class="operator">=</i>
-              </div>
-            </div>
-            <span class="art-doodle">✳</span>
-          </div>
-          <div class="project-copy">
-            <span class="project-count">PROJECT 01 · INTERACTIVE TOOL</span>
-            <h3>Modern <em>Calc</em></h3>
-            <p>A responsive calculator with everyday arithmetic, percentage calculations, keyboard support and calculation history.</p>
-            <div class="project-bottom">
-              <span>HTML · CSS · JAVASCRIPT</span>
-              <a href="https://github.com/humairaafsheen/Modern-Calc" target="_blank" rel="noopener">VIEW REPOSITORY ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="project-pair">
+        <div class="project-grid">
           <article class="project-card reveal">
-            <div class="project-art art-c">
-              <span class="art-index">02 / PROGRAMMING</span>
-              <div class="terminal-card">
-                <div class="terminal-head"><i></i><i></i><i></i><span>practice.c</span></div>
-                <p><b>#include</b> &lt;stdio.h&gt;</p>
-                <p><b>int</b> main() {</p>
-                <p class="indent">printf(<em>"Keep learning."</em>);</p>
-                <p><b>return</b> 0;</p><p>}</p>
-                <span class="terminal-cursor">_</span>
-              </div>
-              <span class="art-doodle">⌘</span>
+            <div class="project-visual calc-visual"><span>01 / WEB DEVELOPMENT</span><div class="project-symbol">⌗</div></div>
+            <div class="project-info">
+              <span>PROJECT 01 · INTERACTIVE TOOL</span>
+              <h3>Modern <em>Calc</em></h3>
+              <p>A responsive calculator with arithmetic, percentage calculations, keyboard support and calculation history.</p>
+              <div class="project-meta"><span>HTML · CSS · JAVASCRIPT</span><a href="https://github.com/humairaafsheen/Modern-Calc" target="_blank">VIEW REPOSITORY ↗</a></div>
             </div>
-            <div class="project-copy">
-              <span class="project-count">PROJECT 02 · PRACTICE</span>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual code-visual"><span>02 / PROGRAMMING</span><div class="project-symbol">C;</div></div>
+            <div class="project-info">
+              <span>PROJECT 02 · PRACTICE</span>
               <h3>C Programming Practice</h3>
               <p>Problem-solving exercises and HackerRank challenges using C.</p>
-              <div class="project-bottom">
-                <span>C · LOGIC BUILDING</span>
-                <a href="https://github.com/humairaafsheen/C--programming--HackerRank" target="_blank" rel="noopener">VIEW REPOSITORY ↗</a>
-              </div>
+              <div class="project-meta"><span>C · LOGIC BUILDING</span><a href="https://github.com/humairaafsheen/C--programming--HackerRank" target="_blank">VIEW REPOSITORY ↗</a></div>
             </div>
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art art-pps">
-              <span class="art-index">03 / COURSEWORK</span>
-              <div class="pps-art"><span>⌘</span><b>+</b><span>✳</span></div>
-              <div class="pps-ribbon">THINK · CODE · SOLVE</div>
-              <span class="art-doodle">✧</span>
-            </div>
-            <div class="project-copy">
-              <span class="project-count">PROJECT 03 · LAB WORK</span>
+            <div class="project-visual pps-visual"><span>03 / COURSEWORK</span><div class="project-symbol">✳</div></div>
+            <div class="project-info">
+              <span>PROJECT 03 · LAB WORK</span>
               <h3>PPS-LAB</h3>
               <p>Programming for Problem Solving lab work and foundational coding exercises.</p>
-              <div class="project-bottom">
-                <span>PROGRAMMING · PRACTICE</span>
-                <a href="https://github.com/humairaafsheen/PPS-LAB" target="_blank" rel="noopener">VIEW REPOSITORY ↗</a>
-              </div>
+              <div class="project-meta"><span>PROGRAMMING · PRACTICE</span><a href="https://github.com/humairaafsheen/PPS-LAB" target="_blank">VIEW REPOSITORY ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual expense-visual"><span>04 / CURRENTLY GROWING</span><div class="project-symbol">₹</div></div>
+            <div class="project-info">
+              <span>PROJECT 04 · WORK IN PROGRESS</span>
+              <h3>Expense <em>Tracker</em></h3>
+              <p>An upcoming project focused on tracking expenses and understanding spending patterns.</p>
+              <div class="project-meta"><span>IDEA → BUILD → IMPROVE</span><span>IN PROGRESS ✳</span></div>
             </div>
           </article>
         </div>
-
-        <article class="project-feature expense-feature reveal">
-          <div class="project-art art-expense">
-            <span class="art-index">04 / CURRENTLY GROWING</span>
-            <div class="expense-illustration">
-              <div class="expense-ring"><span>₹</span></div>
-              <div class="expense-lines"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <span class="expense-sticker">IN THE<br>MAKING ✳</span>
-          </div>
-          <div class="project-copy">
-            <span class="project-count">PROJECT 04 · WORK IN PROGRESS</span>
-            <h3>Expense <em>Tracker</em></h3>
-            <p>An upcoming project focused on tracking expenses and understanding spending patterns. Still taking shape.</p>
-            <div class="project-bottom">
-              <span>IDEA → BUILD → IMPROVE</span>
-              <span class="building-label">CURRENTLY BUILDING ✳</span>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- NEXT CHAPTER -->
-    <section class="closing-note page-width reveal">
-      <span class="closing-star">✳</span>
-      <p class="eyebrow">06 — THE NEXT CHAPTER</p>
+    <section class="closing-banner section-wrap reveal">
+      <p class="eyebrow">THE NEXT CHAPTER</p>
       <h2>Not at the finish line.<br><em>And that's the fun part.</em></h2>
       <p>I'm here to strengthen my foundations, explore AI/ML and keep making things that help me learn.</p>
-      <a href="#contact">Say hello sometime ↗</a>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section page-width contact-section" id="contact">
-      <div class="contact-left reveal">
-        <p class="eyebrow">07 — OPEN TO GOOD CONVERSATIONS</p>
-        <h2>Let's make<br><em>something meaningful.</em></h2>
-        <p>Have an idea, a suggestion or just want to connect? My inbox is open.</p>
-      </div>
-      <div class="contact-card reveal">
-        <span class="contact-flower">✿</span>
-        <span class="micro-label">FIND ME HERE</span>
-        <a class="contact-email" href="mailto:humairaafsheen3@gmail.com">humairaafsheen3<br>@gmail.com ↗</a>
-        <div class="contact-social">
-          <a href="https://github.com/humairaafsheen" target="_blank" rel="noopener">GITHUB ↗</a>
-          <a href="mailto:humairaafsheen3@gmail.com">EMAIL ↗</a>
+    <section class="content-section section-wrap" id="contact">
+      <div class="section-index">06 / SAY HELLO <i></i> CONTACT</div>
+      <div class="section-main contact-layout">
+        <div class="section-title reveal">
+          <p class="eyebrow">OPEN TO GOOD CONVERSATIONS</p>
+          <h2>Let's make<br><em>something meaningful.</em></h2>
+        </div>
+        <div class="contact-card reveal">
+          <small>FIND ME HERE</small>
+          <a class="email-link" href="mailto:humairaafsheen3@gmail.com">humairaafsheen3@gmail.com ↗</a>
+          <div class="contact-links">
+            <a href="https://github.com/humairaafsheen" target="_blank">GITHUB ↗</a>
+            <a href="mailto:humairaafsheen3@gmail.com">EMAIL ↗</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer page-width">
-    <a class="monogram" href="#home">h<span>.</span>a</a>
+  <footer class="site-footer section-wrap">
+    <a class="brand" href="#home">h<span>.</span>a</a>
     <span>Made with curiosity, patience & a little code.</span>
-    <span>© <span id="year"></span> HUMAIRA AFSHEEN</span>
+    <span>© <b id="year"></b> HUMAIRA AFSHEEN</span>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
