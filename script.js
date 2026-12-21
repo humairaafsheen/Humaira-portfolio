@@ -1,412 +1,200 @@
 
-// ======================================
-// HUMaira AFSHEEN — INTERACTIVE PORTFOLIO
-// ======================================
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-// 1. NEURAL NETWORK BACKGROUND
-
-const canvas = document.getElementById("neural-canvas");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let mouse = { x: -1000, y: -1000 };
-let canvasWidth = window.innerWidth;
-let canvasHeight = window.innerHeight;
-
-function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvasWidth = window.innerWidth;
-  canvasHeight = window.innerHeight;
-
-  canvas.width = canvasWidth * dpr;
-  canvas.height = canvasHeight * dpr;
-  canvas.style.width = canvasWidth + "px";
-  canvas.style.height = canvasHeight + "px";
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const count = Math.min(
-    100,
-    Math.floor((canvasWidth * canvasHeight) / 11500)
-  );
-
-  particles = Array.from({ length: count }, () => ({
-    x: Math.random() * canvasWidth,
-    y: Math.random() * canvasHeight,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35,
-    radius: Math.random() * 1.6 + 0.6
-  }));
-}
-
-function animateNetwork() {
-  ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-
-    p.x += p.vx;
-    p.y += p.vy;
-
-    if (p.x < 0 || p.x > canvasWidth) p.vx *= -1;
-    if (p.y < 0 || p.y > canvasHeight) p.vy *= -1;
-
-    const dx = mouse.x - p.x;
-    const dy = mouse.y - p.y;
-    const distanceToMouse = Math.hypot(dx, dy);
-
-    if (distanceToMouse < 140) {
-      p.x -= dx * 0.0008;
-      p.y -= dy * 0.0008;
-    }
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(190, 164, 255, 0.8)";
-    ctx.fill();
-
-    for (let j = i + 1; j < particles.length; j++) {
-      const other = particles[j];
-      const dx2 = p.x - other.x;
-      const dy2 = p.y - other.y;
-      const distance = Math.hypot(dx2, dy2);
-
-      if (distance < 115) {
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(other.x, other.y);
-
-        ctx.strokeStyle =
-          `rgba(144, 113, 230, ${0.16 * (1 - distance / 115)})`;
-
-        ctx.lineWidth = 0.7;
-        ctx.stroke();
-      }
-    }
-
-    if (distanceToMouse < 150) {
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(mouse.x, mouse.y);
-      ctx.strokeStyle =
-        `rgba(117, 223, 255, ${0.3 * (1 - distanceToMouse / 150)})`;
-      ctx.stroke();
-    }
-  }
-
-  requestAnimationFrame(animateNetwork);
-}
-
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-animateNetwork();
-
-
-// 2. MOUSE SPARKLES
-
-let lastSpark = 0;
-
-document.addEventListener("mousemove", (event) => {
-  mouse.x = event.clientX;
-  mouse.y = event.clientY;
-
-  const now = Date.now();
-
-  if (now - lastSpark < 55 || Math.random() > 0.45) return;
-
-  lastSpark = now;
-
-  const spark = document.createElement("span");
-  spark.className = "mouse-spark";
-  spark.style.left = event.clientX + "px";
-  spark.style.top = event.clientY + "px";
-
-  document.body.appendChild(spark);
-
-  setTimeout(() => spark.remove(), 700);
-});
-
-
-// 3. CLICK RIPPLE
-
-document.addEventListener("click", (event) => {
-  const ripple = document.createElement("span");
-  ripple.className = "click-ripple";
-  ripple.style.left = event.clientX + "px";
-  ripple.style.top = event.clientY + "px";
-
-  document.body.appendChild(ripple);
-
-  setTimeout(() => ripple.remove(), 700);
-});
-
-
-// 4. KEYBOARD INTERACTION
-
-const toast = document.getElementById("interactionToast");
-let toastTimer;
-
-document.addEventListener("keydown", (event) => {
-  const target = event.target;
-
-  const isTyping =
-    target.matches("input, textarea, select") ||
-    target.isContentEditable;
-
-  if (isTyping || event.ctrlKey || event.altKey || event.metaKey) return;
-
-  if (event.key.length === 1) {
-    toast.textContent = "✦ Every keystroke builds something.";
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 1200);
-  }
-});
-
-
-// 5. MOBILE NAVIGATION
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+// Mobile navigation
+const menuToggle = $("#menuToggle");
+const navLinks = $("#navLinks");
 
 menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 });
 
-document.querySelectorAll(".nav-link").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
+$$(".navbar nav a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
 });
 
+// Scroll progress
+const progress = $("#progress");
 
-// 6. SCROLL PROGRESS
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+}
 
-const progress = document.getElementById("scrollProgress");
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
 
-window.addEventListener("scroll", () => {
-  const totalHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  const percentage =
-    totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
-
-  progress.style.width = percentage + "%";
-});
-
-
-// 7. REVEAL ON SCROLL
-
-const revealObserver = new IntersectionObserver((entries) => {
+// Reveal sections on scroll
+const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
       revealObserver.unobserve(entry.target);
     }
   });
-}, {
-  threshold: 0.12
-});
+}, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  revealObserver.observe(element);
-});
+$$(".reveal").forEach(element => revealObserver.observe(element));
 
-
-// 8. ACTIVE NAVIGATION
-
-const sections = document.querySelectorAll("main section[id]");
-const navItems = document.querySelectorAll(".nav-link");
-
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navItems.forEach(link => {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === "#" + entry.target.id
-        );
-      });
-    }
-  });
-}, {
-  rootMargin: "-35% 0px -55% 0px"
-});
-
-sections.forEach(section => sectionObserver.observe(section));
-
-
-// 9. TYPING ROLE ANIMATION
-
-const roleElement = document.getElementById("typedRole");
-
+// Typing role
+const roleElement = $("#typedRole");
 const roles = [
   "Aspiring AI/ML Engineer",
-  "Programming Enthusiast",
-  "Creative Problem Solver",
-  "Future Technology Builder"
+  "Learning by building",
+  "Programming enthusiast"
 ];
 
 let roleIndex = 0;
-let characterIndex = 0;
+let charIndex = 0;
 let deleting = false;
 
 function typeRole() {
-  const currentRole = roles[roleIndex];
+  const current = roles[roleIndex];
 
-  if (!deleting) {
-    roleElement.textContent =
-      currentRole.substring(0, characterIndex + 1);
-    characterIndex++;
+  charIndex += deleting ? -1 : 1;
+  roleElement.textContent = current.slice(0, charIndex);
 
-    if (characterIndex === currentRole.length) {
-      deleting = true;
-      setTimeout(typeRole, 1400);
-      return;
-    }
-  } else {
-    roleElement.textContent =
-      currentRole.substring(0, characterIndex - 1);
-    characterIndex--;
+  let delay = deleting ? 38 : 75;
 
-    if (characterIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
+  if (!deleting && charIndex === current.length) {
+    deleting = true;
+    delay = 1400;
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    roleIndex = (roleIndex + 1) % roles.length;
+    delay = 350;
   }
 
-  setTimeout(typeRole, deleting ? 35 : 75);
+  setTimeout(typeRole, delay);
 }
 
-setTimeout(typeRole, 1700);
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setTimeout(typeRole, 800);
+}
 
-// 10. CODE STUDIO
-
-const codeSnippets = {
-  python: `class Humaira:
-    role = "AIML Student"
-    mindset = "Learn. Build. Improve."
-
-    def create(self):
-        return "Meaningful solutions"
-
-me = Humaira()
-print(me.create())`,
-
-  javascript: `const myJourney = {
-  passion: "Technology",
-  interests: ["AI", "ML", "Web"],
-  process: ["Learn", "Build", "Improve"]
+// Developer snapshot tabs
+const snapshotData = {
+  intro: {
+    label: "A QUICK INTRO",
+    title: "Curious mind.<br>Builder in progress.",
+    text: "First-year BE student finding my feet in AI/ML and software development.",
+    tags: ["✿ Student", "✿ Beginner builder"]
+  },
+  learning: {
+    label: "ON MY LEARNING LIST",
+    title: "Foundations first.<br>Possibilities next.",
+    text: "Strengthening Python, programming fundamentals and the concepts behind AI and machine learning.",
+    tags: ["✿ Python", "✿ AI / ML basics"]
+  },
+  building: {
+    label: "CURRENT PROJECTS",
+    title: "Small steps.<br>Real practice.",
+    text: "Modern Calc is one of my learning projects. Expense Tracker is currently in progress.",
+    tags: ["✿ Modern Calc", "✿ Expense Tracker"]
+  },
+  tools: {
+    label: "TOOLS IN MY TOOLBOX",
+    title: "A growing set<br>of skills.",
+    text: "Python, C, HTML, CSS and JavaScript — learning, practising and improving along the way.",
+    tags: ["✿ Programming", "✿ Web development"]
+  }
 };
 
-console.log("The journey begins!");`,
+const snapshotContent = $("#snapshotContent");
+
+$$(".snap-tab").forEach(button => {
+  button.addEventListener("click", () => {
+    $$(".snap-tab").forEach(tab => tab.classList.remove("active"));
+    button.classList.add("active");
+
+    const data = snapshotData[button.dataset.tab];
+
+    snapshotContent.innerHTML = `
+      <small>${data.label}</small>
+      <h3>${data.title}</h3>
+      <p>${data.text}</p>
+      <div class="chips">${data.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
+    `;
+  });
+});
+
+// Dev DNA code tabs
+const snippets = {
+  profile: `name = "Humaira Afsheen"
+focus = ["Programming", "AI / ML"]
+toolkit = ["Python", "C", "HTML", "CSS", "JavaScript"]
+status = "Learning. Building. Improving."
+
+print("The journey has just begun.")`,
+
+  python: `def keep_growing():
+    learn = True
+    build = True
+
+    if learn and build:
+        return "Progress, one step at a time."
+
+print(keep_growing())`,
+
+  javascript: `const myJourney = {
+  mindset: "Learn. Build. Improve.",
+  interests: ["AI", "Machine Learning", "Web"],
+  currentlyBuilding: "Expense Tracker"
+};
+
+console.log("One idea at a time!");`,
 
   c: `#include <stdio.h>
 
-int main() {
+int main(void) {
     printf("Keep learning!\\n");
     printf("Keep building!\\n");
-
     return 0;
 }`
 };
 
-const codeDisplay = document.getElementById("codeDisplay");
-const lineNumbers = document.getElementById("lineNumbers");
-const codeTabs = document.querySelectorAll(".code-tab");
-let activeCode = "python";
+const codeDisplay = $("#codeDisplay");
+const lineNumbers = $("#lineNumbers");
+const codeTabs = $$(".code-tab");
+let activeCode = "profile";
 
 function showCode(language) {
   activeCode = language;
-  const snippet = codeSnippets[language];
+  const snippet = snippets[language];
 
   codeDisplay.textContent = snippet;
-
-  const lineCount = snippet.split("\n").length;
-  lineNumbers.innerHTML = Array.from(
-    { length: lineCount },
-    (_, i) => i + 1
-  ).join("<br>");
+  lineNumbers.innerHTML = snippet
+    .split("\n")
+    .map((_, index) => String(index + 1).padStart(2, "0"))
+    .join("<br>");
 
   codeTabs.forEach(tab => {
-    tab.classList.toggle(
-      "active",
-      tab.dataset.code === language
-    );
+    tab.classList.toggle("active", tab.dataset.code === language);
   });
 }
 
 codeTabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    showCode(tab.dataset.code);
-  });
+  tab.addEventListener("click", () => showCode(tab.dataset.code));
 });
 
-showCode("python");
+showCode(activeCode);
 
-document.getElementById("copyCode").addEventListener("click", async () => {
-  const button = document.getElementById("copyCode");
+// Copy current code snippet
+$("#copyCode").addEventListener("click", async event => {
+  const button = event.currentTarget;
 
   try {
-    await navigator.clipboard.writeText(codeSnippets[activeCode]);
+    await navigator.clipboard.writeText(snippets[activeCode]);
     button.textContent = "Copied ✓";
   } catch {
-    button.textContent = "Select code to copy";
+    button.textContent = "Copy unavailable";
   }
 
   setTimeout(() => {
-    button.textContent = "Copy code ⧉";
+    button.textContent = "Copy snippet ↗";
   }, 1600);
 });
 
-
-// 11. INTERACTIVE NEURON DEMO
-
-const inputRange = document.getElementById("inputRange");
-const weightRange = document.getElementById("weightRange");
-const biasRange = document.getElementById("biasRange");
-
-const inputValue = document.getElementById("inputValue");
-const weightValue = document.getElementById("weightValue");
-const biasValue = document.getElementById("biasValue");
-
-const outputValue = document.getElementById("outputValue");
-const weightedSum = document.getElementById("weightedSum");
-const diagramInput = document.getElementById("diagramInput");
-
-function sigmoid(value) {
-  return 1 / (1 + Math.exp(-value));
-}
-
-function updateNeuron() {
-  const input = Number(inputRange.value);
-  const weight = Number(weightRange.value);
-  const bias = Number(biasRange.value);
-
-  const sum = input * weight + bias;
-  const output = sigmoid(sum);
-
-  inputValue.textContent = input.toFixed(2);
-  weightValue.textContent = weight.toFixed(2);
-  biasValue.textContent = bias.toFixed(2);
-
-  diagramInput.textContent = input.toFixed(2);
-  weightedSum.textContent = sum.toFixed(3);
-  outputValue.textContent = output.toFixed(3);
-}
-
-[inputRange, weightRange, biasRange].forEach(slider => {
-  slider.addEventListener("input", updateNeuron);
-});
-
-updateNeuron();
-
-
-// 12. FOOTER YEAR
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+// Footer year
+$("#year").textContent = new Date().getFullYear();
