@@ -181,3 +181,44 @@ button{font:inherit;cursor:pointer}
  .site-footer{padding:24px 0;flex-wrap:wrap}.closing-banner{margin-top:100px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+.graph-intro {
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.8;
+}
+
+.activity-graph {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(5, 19, 14, .72);
+}
+
+.activity-graph img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(131, 217, 178, .12));
+  transition: filter .35s ease, transform .35s ease;
+}
+
+.activity-graph:hover img {
+  filter: drop-shadow(0 0 18px rgba(131, 217, 178, .28));
+  transform: scale(1.01);
+}
+
+@media(max-width: 600px) {
+  .activity-graph {
+    padding: 5px;
+  }
+
+  .activity-graph img {
+    min-height: 140px;
+  }
+}
