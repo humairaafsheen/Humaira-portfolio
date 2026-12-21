@@ -4,22 +4,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFF8EF">
+  <meta name="theme-color" content="#101c1b">
   <meta name="description" content="Humaira Afsheen — BE student exploring AI, machine learning and creative development.">
-  <title>Humaira Afsheen | Portfolio</title>
+  <title>Humaira Afsheen | Creative Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="progress" id="progress"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <header class="navbar">
+  <header class="site-header">
     <a class="brand" href="#home"><span>h.</span> humaira.dev</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-    <nav id="navLinks">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#toolkit">Toolkit</a>
@@ -30,211 +30,150 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero section" id="home">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span>✳</span> A LITTLE HELLO FROM MY CORNER OF THE INTERNET</div>
-        <p class="overline">BE STUDENT · AI / ML ENTHUSIAST</p>
-        <h1>Humaira<br><span class="name-highlight">Afsheen.</span></h1>
-        <p class="role"><span>✦</span> <span id="typedRole">Aspiring AI/ML Engineer</span><i>|</i></p>
-        <p class="intro">
-          I’m a BE student exploring programming, artificial intelligence
-          and machine learning. I enjoy learning through practice,
-          experimenting with ideas and turning what I learn into projects.
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A LITTLE LOGIC, A LOT OF POSSIBILITY</p>
+        <p class="hero-kicker">BE STUDENT <span>·</span> AI/ML EXPLORER</p>
+
+        <h1 class="hero-name" aria-label="Humaira Afsheen">
+          <span class="name-line">HUMAIRA</span>
+          <span class="name-line name-second">AFSHEEN<span class="name-period">.</span></span>
+        </h1>
+
+        <div class="hero-role"><span id="typedRole">AI/ML Developer</span><span class="typing-cursor">|</span></div>
+        <p class="hero-description">
+          Turning logic into intelligence, ideas into innovation, and code into meaningful solutions.
+          I'm learning, building and discovering what technology can make possible.
         </p>
+
         <div class="hero-actions">
-          <a class="button dark" href="#projects">Explore my work ↗</a>
-          <a class="button light" href="https://github.com/humairaafsheen" target="_blank" rel="noopener">GitHub profile ↗</a>
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-ghost" href="https://github.com/humairaafsheen" target="_blank" rel="noopener">GitHub profile ↗</a>
         </div>
-        <p class="little-note">✿ Learn a little. Build a little. Repeat.</p>
+
+        <div class="hero-footnote"><span>01 /</span> Learning by building. Growing with every commit.</div>
       </div>
 
-      <div class="snapshot-area reveal">
-        <span class="sticker sticker-one">hello, visitor! ☺</span>
-        <div class="snapshot">
-          <div class="snapshot-header">
-            <div class="avatar">H<span>✳</span></div>
-            <div><small>DEVELOPER SNAPSHOT</small><h2>Currently, me.</h2></div>
-            <span class="header-star">✦</span>
-          </div>
-          <div class="snapshot-tabs">
-            <button class="snap-tab active" data-tab="intro">Snapshot</button>
-            <button class="snap-tab" data-tab="learning">Learning</button>
-            <button class="snap-tab" data-tab="building">Building</button>
-            <button class="snap-tab" data-tab="tools">Toolkit</button>
-          </div>
-          <div class="snapshot-content" id="snapshotContent" aria-live="polite">
-            <small>A QUICK INTRO</small>
-            <h3>Curious mind.<br>Builder in progress.</h3>
-            <p>First-year BE student finding my feet in AI/ML and software development.</p>
-            <div class="chips"><span>✿ Student</span><span>✿ Beginner builder</span></div>
-          </div>
-          <div class="snapshot-footer"><span>● OPEN TO LEARNING</span><span>PROFILE / 01</span></div>
+      <div class="hero-art" aria-label="Decorative creative technology illustration">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-spark spark-one">✳</div>
+        <div class="art-spark spark-two">+</div>
+        <div class="art-spark spark-three">✦</div>
+        <div class="art-core">
+          <div class="core-top"><span></span><span></span><span></span></div>
+          <div class="core-symbol">&lt;<b>/</b>&gt;</div>
+          <div class="core-caption">IDEAS IN PROGRESS</div>
+          <div class="core-line"></div>
+          <div class="core-code"><i></i><i></i><i></i></div>
         </div>
-        <span class="sticker sticker-two">made with curiosity ♡</span>
-        <span class="floating-star">✳</span>
+        <div class="art-tag tag-top">creative mind <span>✳</span></div>
+        <div class="art-tag tag-bottom"><span class="status-dot"></span> always learning</div>
+        <div class="art-small-note">build / learn / repeat</div>
       </div>
-      <a class="scroll-down" href="#about">SCROLL TO EXPLORE ↓</a>
+
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section content-section" id="about">
+    <section class="content-section section-wrap" id="about">
       <div class="section-heading reveal">
-        <p class="section-label">01 / THE PERSON BEHIND THE SCREEN</p>
-        <h2>More than just<br><span class="scribble">lines of code.</span></h2>
-        <p>A little introduction, without the complicated stuff.</p>
+        <p class="section-index">01 / A LITTLE ABOUT ME</p>
+        <h2>Learning today.<br><span>Building for tomorrow.</span></h2>
       </div>
       <div class="about-grid">
-        <article class="about-card reveal">
-          <span class="mini-label">HELLO, WORLD! 👋</span>
-          <h3>I’m learning how to make ideas work.</h3>
-          <p>
-            I’m a first-year Bachelor of Engineering student specialising
-            in Artificial Intelligence and Machine Learning. Right now,
-            I’m strengthening my programming foundations and discovering
-            how technology can help solve everyday problems.
-          </p>
-          <p>
-            I enjoy experimenting, creating interfaces and learning by
-            building. I’m still at the beginning of the journey — and
-            that’s the exciting part.
-          </p>
-          <div class="signature">Humaira <span>✿</span></div>
+        <article class="about-card glass-card reveal">
+          <p class="card-label">HELLO, WORLD!</p>
+          <h3>I'm Humaira Afsheen.</h3>
+          <p>I'm a first-year BE student exploring the world of Artificial Intelligence and Machine Learning. I enjoy turning concepts into small projects, strengthening my programming foundations and learning how technology works behind the scenes.</p>
+          <p>Every project is a chance to experiment, improve and take one more step forward.</p>
+          <div class="about-signature">curiosity → code → growth <span>✳</span></div>
         </article>
-
-        <aside class="roadmap-card reveal">
-          <div class="roadmap-title">MY LITTLE ROADMAP <span>↘</span></div>
-          <div class="roadmap-item"><b>01</b><div><strong>Build the basics</strong><small>Programming & logical thinking</small></div><em>✓</em></div>
-          <div class="roadmap-item"><b>02</b><div><strong>Make things</strong><small>Web pages & practical projects</small></div><em>↗</em></div>
-          <div class="roadmap-item"><b>03</b><div><strong>Explore intelligence</strong><small>AI & machine learning concepts</small></div><em>✳</em></div>
-          <p class="roadmap-note">Currently somewhere between learning and making. 🌱</p>
-        </aside>
+        <article class="roadmap-card reveal">
+          <p class="card-label">MY CURRENT CHAPTER</p>
+          <div class="roadmap-item"><span class="roadmap-number">01</span><div><h4>Building foundations</h4><p>Programming, web basics and problem-solving.</p></div></div>
+          <div class="roadmap-item"><span class="roadmap-number">02</span><div><h4>Exploring AI & ML</h4><p>Understanding the ideas behind intelligent systems.</p></div></div>
+          <div class="roadmap-item"><span class="roadmap-number">03</span><div><h4>Creating projects</h4><p>Practising by making useful, hands-on projects.</p></div></div>
+        </article>
       </div>
     </section>
 
-    <!-- TOOLKIT -->
-    <section class="section content-section" id="toolkit">
+    <section class="content-section section-wrap" id="toolkit">
       <div class="section-heading reveal">
-        <p class="section-label">02 / MY CREATIVE TOOLKIT</p>
-        <h2>Tools I’m getting<br><span class="highlight">comfortable with.</span></h2>
-        <p>A growing collection — learning, practising and improving.</p>
+        <p class="section-index">02 / MY TOOLKIT</p>
+        <h2>Tools I'm growing <span>with.</span></h2>
+        <p class="section-intro">A collection of technologies I'm learning and using as I build my foundations.</p>
       </div>
       <div class="tool-grid">
-        <article class="tool-card lilac reveal"><span class="tool-icon">Py</span><small>PROGRAMMING</small><h3>Python</h3><p>Building programming foundations and exploring its role in AI/ML.</p></article>
-        <article class="tool-card yellow reveal"><span class="tool-icon">C</span><small>PROGRAMMING</small><h3>C</h3><p>Practising logic, core concepts and problem-solving fundamentals.</p></article>
-        <article class="tool-card mint reveal"><span class="tool-icon">H</span><small>WEB DEVELOPMENT</small><h3>HTML</h3><p>Creating the structure and content of web experiences.</p></article>
-        <article class="tool-card coral reveal"><span class="tool-icon">#</span><small>WEB DEVELOPMENT</small><h3>CSS</h3><p>Exploring layouts, styling and responsive interfaces.</p></article>
-        <article class="tool-card lilac reveal"><span class="tool-icon">JS</span><small>WEB DEVELOPMENT</small><h3>JavaScript</h3><p>Adding interaction and behaviour to web pages.</p></article>
-        <article class="tool-card neutral reveal"><span class="tool-icon">AI</span><small>CURRENTLY EXPLORING</small><h3>AI & Machine Learning</h3><p>Learning the foundations and discovering how intelligent systems work.</p></article>
+        <article class="tool-card reveal"><span class="tool-icon">Py</span><h3>Python</h3><p>Programming fundamentals</p><span class="tool-status">LEARNING & PRACTISING</span></article>
+        <article class="tool-card reveal"><span class="tool-icon">C</span><h3>C</h3><p>Logic and problem-solving</p><span class="tool-status">LEARNING & PRACTISING</span></article>
+        <article class="tool-card reveal"><span class="tool-icon">5</span><h3>HTML</h3><p>Building page structure</p><span class="tool-status">LEARNING & PRACTISING</span></article>
+        <article class="tool-card reveal"><span class="tool-icon">#</span><h3>CSS</h3><p>Styling and responsive layouts</p><span class="tool-status">LEARNING & PRACTISING</span></article>
+        <article class="tool-card reveal"><span class="tool-icon">JS</span><h3>JavaScript</h3><p>Adding interactive behaviour</p><span class="tool-status">LEARNING & PRACTISING</span></article>
+        <article class="tool-card reveal"><span class="tool-icon">AI</span><h3>Machine Learning</h3><p>Exploring intelligent systems</p><span class="tool-status">EXPLORING</span></article>
       </div>
     </section>
 
-    <!-- DEV DNA -->
-    <section class="section content-section" id="dna">
+    <section class="content-section section-wrap" id="dna">
       <div class="section-heading reveal">
-        <p class="section-label">03 / A PEEK INTO MY DEV DNA</p>
-        <h2>A little bit of me,<br><span class="highlight">written in code.</span></h2>
-        <p>A code-card version of what I’m learning and building.</p>
+        <p class="section-index">03 / DEV DNA</p>
+        <h2>A little peek into <span>my world.</span></h2>
+        <p class="section-intro">A playful code-inspired snapshot of what I'm about and what I'm working towards.</p>
       </div>
-      <div class="code-window reveal">
-        <div class="code-title">
-          <div class="window-dots"><i></i><i></i><i></i></div>
-          <span>humaira.dev — personal file</span>
-          <small>● IN PROGRESS</small>
+      <div class="editor reveal">
+        <div class="editor-top"><div class="window-dots"><i></i><i></i><i></i></div><span>humaira / dev-notes</span><span class="editor-live">● PERSONAL FILES</span></div>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-file="profile">profile.cfg</button>
+          <button class="editor-tab" data-file="python">learning.py</button>
+          <button class="editor-tab" data-file="vision">vision.js</button>
         </div>
-        <div class="code-tabs">
-          <button class="code-tab active" data-code="profile">profile.cfg</button>
-          <button class="code-tab" data-code="python">python.py</button>
-          <button class="code-tab" data-code="javascript">script.js</button>
-          <button class="code-tab" data-code="c">hello.c</button>
-        </div>
-        <div class="code-content">
-          <div class="line-numbers" id="lineNumbers">01<br>02<br>03</div>
-          <pre><code id="codeDisplay"></code></pre>
-        </div>
-        <div class="code-footer">
-          <span>✿ LEARNING IN PUBLIC, ONE STEP AT A TIME</span>
-          <button id="copyCode">Copy snippet ↗</button>
-        </div>
+        <pre class="editor-code" id="editorCode" aria-live="polite"></pre>
+        <div class="editor-bottom"><span>UTF-8</span><span>made with curiosity ✳</span></div>
       </div>
-      <p class="code-caption reveal">↳ The code is simple on purpose. The journey is just getting started.</p>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section content-section" id="projects">
+    <section class="content-section section-wrap" id="projects">
       <div class="section-heading reveal">
-        <p class="section-label">04 / LITTLE THINGS I’VE MADE</p>
-        <h2>Built with logic.<br><span class="highlight">Made with purpose.</span></h2>
-        <p>A few stops from my learning and development journey.</p>
+        <p class="section-index">04 / SELECTED WORK</p>
+        <h2>Built with logic.<br><span>Made with purpose.</span></h2>
+        <p class="section-intro">Small steps, real practice and projects that help me learn by doing.</p>
       </div>
       <div class="project-grid">
         <article class="project-card reveal">
-          <div class="project-meta"><span>PROJECT 01</span><small>WEB DEVELOPMENT</small></div>
-          <div class="project-art calculator-art">
-            <div class="mini-calculator">
-              <small>my calculator</small><div class="calc-display">192</div>
-              <div class="calc-keys"><i>AC</i><i>±</i><i>%</i><i>÷</i><i>7</i><i>8</i><i>9</i><i>×</i></div>
-            </div>
-          </div>
-          <h3>Modern Calc</h3>
-          <p>A responsive calculator with arithmetic, percentage calculations, keyboard input and calculation history.</p>
-          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          <a class="project-link" href="https://github.com/humairaafsheen/Modern-Calc" target="_blank" rel="noopener">View repository ↗</a>
+          <div class="project-visual calc-visual"><span class="visual-label">01 / WEB DEVELOPMENT</span><div class="mini-calculator"><div class="calc-display">12 × 08</div><div class="calc-buttons"><i>AC</i><i>±</i><i>%</i><i>÷</i><i>7</i><i>8</i><i>9</i><i>×</i><i>4</i><i>5</i><i>6</i><i>−</i><i>1</i><i>2</i><i>3</i><i>+</i></div></div></div>
+          <div class="project-info"><div class="project-meta">INTERACTIVE WEB APP <span>01</span></div><h3>Modern Calc</h3><p>A responsive calculator with arithmetic, percentage calculations, keyboard input and calculation history.</p><a class="project-link" href="https://github.com/humairaafsheen/Modern-Calc" target="_blank" rel="noopener">Explore project ↗</a></div>
         </article>
-
         <article class="project-card reveal">
-          <div class="project-meta"><span>PROJECT 02</span><small>IN PROGRESS</small></div>
-          <div class="project-art expense-art">
-            <div class="expense-note"><span>🧾</span><h4>Expense Tracker</h4><small>little by little, it adds up</small><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          </div>
-          <h3>Expense Tracker</h3>
-          <p>An in-progress project focused on organising expenses and exploring practical ways to track spending.</p>
-          <div class="tags"><span>IN DEVELOPMENT</span><span>LEARNING PROJECT</span></div>
-          <span class="project-status">Currently building ✳</span>
+          <div class="project-visual expense-visual"><span class="visual-label">02 / IN PROGRESS</span><div class="expense-art"><span class="expense-symbol">₹</span><div class="expense-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="expense-caption">TRACKING IDEAS...</span></div></div>
+          <div class="project-info"><div class="project-meta">CURRENTLY BUILDING <span>02</span></div><h3>Expense Tracker</h3><p>A work-in-progress project focused on tracking expenses and understanding personal spending.</p><span class="project-coming">Coming together <span>✳</span></span></div>
         </article>
-
         <article class="project-card reveal">
-          <div class="project-meta"><span>PROJECT 03</span><small>C PROGRAMMING</small></div>
-          <div class="project-art c-art">
-            <div class="code-paper"><small>// practice makes progress</small><b>int main() {</b><p> learn();</p><p> practice();</p><p> repeat();</p><b>}</b><span>✦</span></div>
-          </div>
-          <h3>C Programming Practice</h3>
-          <p>A collection of C programming exercises and practice solutions from my learning journey.</p>
-          <div class="tags"><span>C</span><span>FUNDAMENTALS</span></div>
-          <a class="project-link" href="https://github.com/humairaafsheen/C--programming--HackerRank" target="_blank" rel="noopener">View repository ↗</a>
+          <div class="project-visual c-visual"><span class="visual-label">03 / PROGRAMMING PRACTICE</span><div class="terminal-art"><span> humaira@practice:~$</span><p>#include &lt;stdio.h&gt;</p><p>int main() {</p><p class="terminal-indent">printf("Keep learning");</p><p>}</p><b>_</b></div></div>
+          <div class="project-info"><div class="project-meta">C PROGRAMMING <span>03</span></div><h3>C Programming Practice</h3><p>A collection of C programming exercises and practice problems completed while strengthening my fundamentals.</p><a class="project-link" href="https://github.com/humairaafsheen/C--programming--HackerRank" target="_blank" rel="noopener">View repository ↗</a></div>
         </article>
       </div>
     </section>
 
-    <!-- NEXT CHAPTER -->
-    <section class="section next-section">
-      <div class="next-card reveal">
-        <div><p class="section-label">05 / THE NEXT CHAPTER</p><h2>Still learning.<br><span>Still becoming.</span></h2><p>Next up: stronger programming foundations, more hands-on projects, and a deeper understanding of AI and machine learning.</p></div>
-        <div class="next-sticker">TO BE<br>CONTINUED <b>✿</b></div>
-      </div>
+    <section class="next-chapter section-wrap reveal">
+      <div><p class="section-index">05 / WHAT'S NEXT?</p><h2>Still learning.<br><span>Just getting started.</span></h2></div>
+      <p>My journey is a work in progress. I'm looking forward to learning more, building better projects and turning new ideas into something real.</p>
+      <span class="next-star">✳</span>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section content-section" id="contact">
-      <div class="contact-card reveal">
-        <span class="contact-star">✳</span>
-        <p class="section-label">06 / LET’S CONNECT</p>
-        <h2>Have an idea?<br><span>Let’s say hello.</span></h2>
-        <p>I’m always happy to connect, learn from others and talk about technology, projects or new ideas.</p>
-        <div class="contact-actions">
-          <a class="button dark" href="https://github.com/humairaafsheen" target="_blank" rel="noopener">Find me on GitHub ↗</a>
-          <a class="button outline" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a>
-        </div>
-        <small>humairaafsheen3@gmail.com.</small>
+    <section class="contact-section section-wrap" id="contact">
+      <div class="section-heading reveal">
+        <p class="section-index">06 / LET'S CONNECT</p>
+        <h2>Good things start<br><span>with a hello.</span></h2>
+        <p class="section-intro">Have an idea, an opportunity or just want to connect? I'd love to hear from you.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="https://github.com/humairaafsheen" target="_blank" rel="noopener"><span>GitHub</span><b>Explore my repositories ↗</b></a>
+        <a href="mailto:humairaafsheen3@gmail.com"><span>Email</span><b>Send me a message ↗</b></a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <a href="#home" class="footer-brand">humaira<span>✿</span></a>
-    <p>Made with curiosity, a little code & lots of learning.</p>
-    <a href="#home">BACK TO TOP ↑</a>
-    <small>© <span id="year"></span> HUMAIRA AFSHEEN</small>
-  </footer>
+  <footer class="site-footer section-wrap"><a class="brand" href="#home"><span>h.</span> humaira.dev</a><p>Made with curiosity and a little bit of code. <span>✳</span></p><span class="footer-year" id="footerYear"></span></footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
