@@ -1,41 +1,35 @@
 
-// ------------------------------------
+// YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+
 // MOBILE NAVIGATION
-// ------------------------------------
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.textContent = isOpen ? "×" : "☰";
+  navLinks.classList.toggle("open");
+  menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.textContent = "☰";
   });
 });
 
-// ------------------------------------
 // SCROLL PROGRESS
-// ------------------------------------
-const progress = document.getElementById("scrollProgress");
+const progressBar = document.getElementById("scrollProgress");
 
-function updateScrollProgress() {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-  progress.style.width = `${percentage}%`;
+function updateProgress() {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
+  progressBar.style.width = `${progress}%`;
 }
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
 
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
-updateScrollProgress();
-
-// ------------------------------------
-// REVEAL SECTIONS WHEN SCROLLING
-// ------------------------------------
+// REVEAL ON SCROLL
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -49,284 +43,289 @@ document.querySelectorAll(".reveal").forEach(element => {
   revealObserver.observe(element);
 });
 
-// ------------------------------------
-// HERO ROLE TYPING EFFECT
-// ------------------------------------
-const roleElement = document.getElementById("typedRole");
-const roles = [
-  "AI/ML Developer",
-  "Aspiring Machine Learning Engineer",
-  "Building Ideas with Code"
-];
-
-let roleIndex = 0;
-let characterIndex = roles[0].length;
-let deleting = false;
-
-function typeRole() {
-  const currentRole = roles[roleIndex];
-
-  if (!deleting) {
-    characterIndex++;
-    roleElement.textContent = currentRole.slice(0, characterIndex);
-
-    if (characterIndex >= currentRole.length) {
-      deleting = true;
-      setTimeout(typeRole, 1600);
-      return;
-    }
-  } else {
-    characterIndex--;
-    roleElement.textContent = currentRole.slice(0, characterIndex);
-
-    if (characterIndex <= 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
-  }
-
-  setTimeout(typeRole, deleting ? 35 : 75);
-}
-
-setTimeout(typeRole, 1800);
-
-// ------------------------------------
-// DEV DNA CODE TABS
-// ------------------------------------
-const codeContent = {
-  profile: `const humaira = {
-  role: "BE Student",
-  interest: ["AI", "Machine Learning"],
-  learning: ["Python", "C", "Web Development"],
-  mindset: "Learn. Build. Improve.",
-  status: "Growing every day"
-};`,
-
-  python: `# a little progress, every day
-
-topics = [
-    "Programming fundamentals",
-    "Problem solving",
-    "Python practice",
-    "Exploring machine learning"
-]
-
-for topic in topics:
-    print("Learning:", topic)`,
-
-  vision: `const nextChapter = {
-  keepLearning: true,
-  buildProjects: true,
-  exploreAI: true,
-  improveEveryDay: true
+// DEV DNA TABS
+const codeSamples = {
+  profile: `<span class="code-purple">name</span> = <span class="code-gold">"Humaira Afsheen"</span>
+<span class="code-purple">focus</span> = [<span class="code-gold">"Programming"</span>, <span class="code-gold">"AI/ML"</span>]
+<span class="code-purple">mindset</span> = <span class="code-gold">"Learn by building"</span>
+<span class="code-purple">status</span> = <span class="code-gold">"Always improving"</span>`,
+  learning: `<span class="code-purple">topics</span> = [<span class="code-gold">"Python"</span>, <span class="code-gold">"C"</span>]
+<span class="code-purple">practice</span> = <span class="code-gold">"Every day, one step"</span>
+<span class="code-purple">method</span> = <span class="code-gold">"Try → Learn → Improve"</span>
+<span class="code-purple">keep_going</span> = <span class="code-gold">True</span>`,
+  vision: `<span class="code-purple">const</span> direction = <span class="code-gold">"AI + creativity"</span>;
+<span class="code-purple">const</span> goal = <span class="code-gold">"Build useful things"</span>;
+<span class="code-purple">function</span> nextChapter() {
+  <span class="code-purple">return</span> learn() + build();
+}`
 };
 
-console.log("The journey continues ✳");`
-};
-
-const editorCode = document.getElementById("editorCode");
-const editorTabs = document.querySelectorAll(".editor-tab");
-
-function showCode(file) {
-  editorCode.textContent = codeContent[file];
-  editorTabs.forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.file === file);
+document.querySelectorAll(".code-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".code-tab").forEach(item => item.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("codeContent").innerHTML = codeSamples[tab.dataset.file];
   });
-}
-
-editorTabs.forEach(tab => {
-  tab.addEventListener("click", () => showCode(tab.dataset.file));
 });
 
-showCode("profile");
-
-// ------------------------------------
-// FOOTER YEAR
-// ------------------------------------
-document.getElementById("footerYear").textContent = new Date().getFullYear();
-
-// ------------------------------------
-// INTERACTIVE AMBIENT PARTICLES
-// ------------------------------------
-const canvas = document.getElementById("ambient-canvas");
+// INTERACTIVE AURORA BACKGROUND
+const canvas = document.getElementById("auroraCanvas");
 const ctx = canvas.getContext("2d");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const glow = document.getElementById("cursorGlow");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let width = window.innerWidth;
 let height = window.innerHeight;
 let particles = [];
 let pointer = { x: -1000, y: -1000 };
-let scrollAmount = 0;
 let ripples = [];
-let keyPulse = 0;
 
 function resizeCanvas() {
   width = window.innerWidth;
   height = window.innerHeight;
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  canvas.width = width * pixelRatio;
-  canvas.height = height * pixelRatio;
-  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-  createParticles();
-}
-
-function createParticles() {
-  const amount = Math.min(65, Math.max(25, Math.floor(width / 19)));
-
-  particles = Array.from({ length: amount }, () => ({
+  const count = Math.min(75, Math.floor(width / 17));
+  particles = Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    radius: Math.random() * 1.7 + 0.5,
-    speedX: (Math.random() - 0.5) * 0.28,
-    speedY: (Math.random() - 0.5) * 0.28,
+    radius: Math.random() * 1.8 + .5,
+    vx: (Math.random() - .5) * .25,
+    vy: (Math.random() - .5) * .25,
     phase: Math.random() * Math.PI * 2
   }));
 }
 
-function drawParticles() {
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function addRipple(x, y) {
+  ripples.push({ x, y, radius: 2, alpha: .65 });
+  if (ripples.length > 8) ripples.shift();
+}
+
+window.addEventListener("pointermove", event => {
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+  glow.style.left = pointer.x + "px";
+  glow.style.top = pointer.y + "px";
+}, { passive: true });
+
+window.addEventListener("pointerdown", event => {
+  addRipple(event.clientX, event.clientY);
+});
+
+window.addEventListener("keydown", event => {
+  if (event.key.length === 1 || event.key === "Enter") {
+    addRipple(width * (.3 + Math.random() * .4), height * (.3 + Math.random() * .4));
+  }
+});
+
+function drawAurora() {
   ctx.clearRect(0, 0, width, height);
 
   particles.forEach((particle, index) => {
-    if (!reduceMotion) {
-      particle.x += particle.speedX;
-      particle.y += particle.speedY;
-      particle.phase += 0.012;
+    particle.x += particle.vx;
+    particle.y += particle.vy;
 
-      if (particle.x < 0 || particle.x > width) particle.speedX *= -1;
-      if (particle.y < 0 || particle.y > height) particle.speedY *= -1;
-    }
+    if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+    if (particle.y < 0 || particle.y > height) particle.vy *= -1;
 
-    const pulse = 0.65 + Math.sin(particle.phase) * 0.2;
     const dx = pointer.x - particle.x;
     const dy = pointer.y - particle.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
+    const distance = Math.hypot(dx, dy);
 
-    // A tiny attraction towards the cursor.
-    if (!reduceMotion && distance < 125 && distance > 0) {
-      particle.x -= dx / distance * 0.18;
-      particle.y -= dy / distance * 0.18;
+    if (distance < 140 && distance > 0) {
+      particle.x -= dx / distance * .25;
+      particle.y -= dy / distance * .25;
     }
 
+    const pulse = 0.55 + Math.sin(Date.now() * .001 + particle.phase) * .2;
     ctx.beginPath();
     ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(93, 224, 185, ${pulse * 0.48})`;
+    ctx.fillStyle = `rgba(80,230,185,${pulse})`;
     ctx.fill();
 
-    // Connect nearby particles with faint lines.
+    // Connect nearby particles
     for (let j = index + 1; j < particles.length; j++) {
       const other = particles[j];
-      const lineX = particle.x - other.x;
-      const lineY = particle.y - other.y;
-      const lineDistance = Math.sqrt(lineX * lineX + lineY * lineY);
+      const gap = Math.hypot(particle.x - other.x, particle.y - other.y);
 
-      if (lineDistance < 105) {
+      if (gap < 105) {
         ctx.beginPath();
         ctx.moveTo(particle.x, particle.y);
         ctx.lineTo(other.x, other.y);
-        ctx.strokeStyle = `rgba(50, 214, 176, ${0.09 * (1 - lineDistance / 105)})`;
-        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = `rgba(50,214,176,${(1 - gap / 105) * .13})`;
+        ctx.lineWidth = .7;
         ctx.stroke();
       }
     }
   });
 
-  // Mouse glow.
-  if (pointer.x > 0 && pointer.y > 0) {
-    const glow = ctx.createRadialGradient(
-      pointer.x, pointer.y, 0,
-      pointer.x, pointer.y, 145
-    );
-    glow.addColorStop(0, "rgba(50, 214, 176, 0.075)");
-    glow.addColorStop(1, "rgba(50, 214, 176, 0)");
-
-    ctx.fillStyle = glow;
-    ctx.fillRect(pointer.x - 145, pointer.y - 145, 290, 290);
-  }
-
-  // Click and touch ripples.
-  ripples = ripples.filter(ripple => ripple.life > 0);
-
+  ripples = ripples.filter(ripple => ripple.alpha > .02);
   ripples.forEach(ripple => {
-    ripple.radius += 1.7;
-    ripple.life -= 0.018;
-
+    ripple.radius += 1.5;
+    ripple.alpha *= .96;
     ctx.beginPath();
     ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(50, 214, 176, ${ripple.life * 0.65})`;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(50,214,176,${ripple.alpha})`;
+    ctx.lineWidth = 1.3;
     ctx.stroke();
   });
 
-  // Small keyboard reaction near the bottom of the screen.
-  if (keyPulse > 0) {
-    ctx.beginPath();
-    ctx.arc(width / 2, height - 45, 9 + (1 - keyPulse) * 20, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(243, 201, 139, ${keyPulse * 0.35})`;
-    ctx.stroke();
-    keyPulse = Math.max(0, keyPulse - 0.025);
-  }
-
-  if (!reduceMotion) requestAnimationFrame(drawParticles);
+  if (!reducedMotion) requestAnimationFrame(drawAurora);
 }
 
-window.addEventListener("resize", resizeCanvas);
-
-window.addEventListener("mousemove", event => {
-  pointer.x = event.clientX;
-  pointer.y = event.clientY;
-}, { passive: true });
-
-window.addEventListener("mouseleave", () => {
-  pointer.x = -1000;
-  pointer.y = -1000;
-});
-
-window.addEventListener("click", event => {
-  ripples.push({
-    x: event.clientX,
-    y: event.clientY,
-    radius: 3,
-    life: 1
+if (reducedMotion) {
+  particles.forEach(particle => {
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(80,230,185,.5)";
+    ctx.fill();
   });
-});
+} else {
+  drawAurora();
+}
 
-window.addEventListener("touchstart", event => {
-  const touch = event.touches[0];
-  if (touch) {
-    pointer.x = touch.clientX;
-    pointer.y = touch.clientY;
-    ripples.push({
-      x: touch.clientX,
-      y: touch.clientY,
-      radius: 3,
-      life: 1
+// GITHUB CONTRIBUTION GRAPH
+async function loadJourneyGraph() {
+  const chart = document.getElementById("journeyChart");
+  const tooltip = document.getElementById("journeyTooltip");
+  const status = document.getElementById("journeyStatus");
+  if (!chart) return;
+
+  const graph = chart.getContext("2d");
+  let points = [];
+
+  try {
+    const response = await fetch(
+      "https://github-contributions-api.jogruber.de/v4/humairaafsheen?y=last"
+    );
+
+    if (!response.ok) throw new Error("Contribution service unavailable");
+
+    const data = await response.json();
+    const allDays = data.contributions || [];
+    const latest = allDays.slice(-90);
+
+    if (!latest.length) throw new Error("No contribution data returned");
+
+    const total = latest.reduce((sum, day) => sum + day.count, 0);
+    const active = latest.filter(day => day.count > 0).length;
+
+    document.getElementById("journeyTotal").textContent = total;
+    document.getElementById("journeyActive").textContent = active;
+    status.textContent = "Public GitHub activity · Latest 90 days";
+
+    function drawGraph() {
+      const box = chart.getBoundingClientRect();
+      if (!box.width) return;
+
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      chart.width = box.width * ratio;
+      chart.height = box.height * ratio;
+      graph.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const w = box.width;
+      const h = box.height;
+      const pad = { left: 8, right: 8, top: 12, bottom: 24 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+      const max = Math.max(1, ...latest.map(day => day.count));
+      const step = plotW / latest.length;
+
+      graph.clearRect(0, 0, w, h);
+
+      // Grid lines
+      graph.strokeStyle = "rgba(184,243,217,.11)";
+      graph.lineWidth = 1;
+      for (let i = 0; i < 4; i++) {
+        const y = pad.top + plotH * i / 3;
+        graph.beginPath();
+        graph.moveTo(pad.left, y);
+        graph.lineTo(w - pad.right, y);
+        graph.stroke();
+      }
+
+      points = [];
+
+      latest.forEach((day, index) => {
+        const x = pad.left + index * step + step / 2;
+        const barHeight = day.count === 0 ? 2 : Math.max(3, day.count / max * plotH);
+        const y = pad.top + plotH - barHeight;
+        const barWidth = Math.max(1.5, step * .62);
+
+        const gradient = graph.createLinearGradient(0, y, 0, pad.top + plotH);
+        gradient.addColorStop(0, "#b8f3d9");
+        gradient.addColorStop(.45, "#32d6b0");
+        gradient.addColorStop(1, "rgba(50,214,176,.18)");
+
+        graph.fillStyle = gradient;
+        graph.beginPath();
+        graph.roundRect(x - barWidth / 2, y, barWidth, barHeight, 3);
+        graph.fill();
+
+        points.push({ x, y, day });
+      });
+
+      // Smooth connecting activity line
+      graph.beginPath();
+      points.forEach((point, index) => {
+        if (index === 0) graph.moveTo(point.x, point.y);
+        else graph.lineTo(point.x, point.y);
+      });
+      graph.strokeStyle = "rgba(243,201,139,.8)";
+      graph.lineWidth = 1.5;
+      graph.stroke();
+
+      // Month markers
+      graph.fillStyle = "#91aaa2";
+      graph.font = "10px monospace";
+      latest.forEach((day, index) => {
+        if (day.date.endsWith("-01")) {
+          const label = new Date(day.date + "T00:00:00")
+            .toLocaleString("en", { month: "short" });
+          graph.fillText(label, pad.left + index * step, h - 5);
+        }
+      });
+    }
+
+    drawGraph();
+    window.addEventListener("resize", drawGraph);
+
+    chart.addEventListener("pointermove", event => {
+      if (!points.length) return;
+      const rect = chart.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+
+      const point = points.reduce((best, item) =>
+        Math.abs(item.x - x) < Math.abs(best.x - x) ? item : best
+      );
+
+      const date = new Date(point.day.date + "T00:00:00")
+        .toLocaleDateString("en", {
+          day: "numeric", month: "short", year: "numeric"
+        });
+
+      tooltip.innerHTML = `<strong>${point.day.count}</strong> contributions · ${date}`;
+      tooltip.style.display = "block";
+      tooltip.style.left = Math.min(x + 8, rect.width - 155) + "px";
+      tooltip.style.top = "5px";
     });
+
+    chart.addEventListener("pointerleave", () => {
+      tooltip.style.display = "none";
+    });
+
+  } catch (error) {
+    status.textContent = "Activity data couldn't load right now. Please try again later.";
+    console.error("GitHub activity graph:", error);
   }
-}, { passive: true });
+}
 
-window.addEventListener("touchend", () => {
-  pointer.x = -1000;
-  pointer.y = -1000;
-}, { passive: true });
-
-window.addEventListener("keydown", event => {
-  // Ignore modifier keys and typing inside form fields.
-  const target = event.target;
-  const isTyping = target && (
-    target.isContentEditable ||
-    ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
-  );
-
-  if (!isTyping && !event.ctrlKey && !event.altKey && !event.metaKey) {
-    keyPulse = 1;
-  }
-});
-
-window.addEventListener("scroll", () => {
-  scrollAmount = window.scrollY;
-}, { passive: true });
-
-resizeCanvas();
-drawParticles();
+loadJourneyGraph();
