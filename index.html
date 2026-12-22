@@ -124,38 +124,81 @@
       </div>
     </section>
 
-    <section class="content-section section-wrap" id="journey">
-      <div class="section-index">03 / THE LITTLE WINS <i></i> MY JOURNEY</div>
-      <div class="section-main">
-        <div class="section-title reveal">
-          <p class="eyebrow">A RECORD OF SHOWING UP</p>
-          <h2>Every commit is<br>a step <em>forward.</em></h2>
-          <p class="section-subtitle">My public GitHub activity, one day and one little square at a time.</p>
+   <section class="growth-section" id="growth-signal">
+    <div class="growth-heading">
+        <span class="section-label">03 / THE GROWTH SIGNAL</span>
+        <h2>The Growth Signal<span>.</span></h2>
+        <p>A little progress, captured in every contribution.</p>
+    </div>
+
+    <div class="growth-card">
+        <div class="growth-top">
+            <div>
+                <span class="growth-caption">TOTAL CONTRIBUTIONS</span>
+                <h3 id="growth-total">--</h3>
+            </div>
+            <span class="growth-status">
+                <span class="growth-dot"></span>
+                LIVE ACTIVITY
+            </span>
         </div>
 
-        
-<div class="github-panel reveal">
-  <div class="panel-heading">
-    <div>
-      <span class="micro-label">GITHUB / CONTRIBUTION JOURNEY</span>
-      <h3>Consistency, in motion.</h3>
+        <div class="growth-graph-wrap">
+            <svg id="growth-graph"
+                 viewBox="0 0 900 180"
+                 preserveAspectRatio="none"
+                 role="img"
+                 aria-label="Interactive GitHub contribution activity line">
+
+                <defs>
+                    <linearGradient id="growth-gradient">
+                        <stop offset="0%" stop-color="#83d9b2"/>
+                        <stop offset="100%" stop-color="#c5a6ff"/>
+                    </linearGradient>
+
+                    <filter id="growth-glow">
+                        <feGaussianBlur stdDeviation="4"/>
+                    </filter>
+                </defs>
+
+                <path id="growth-glow-line"
+                      fill="none"
+                      stroke="url(#growth-gradient)"
+                      stroke-width="9"
+                      opacity="0.35"
+                      filter="url(#growth-glow)"/>
+
+                <path id="growth-line"
+                      fill="none"
+                      stroke="url(#growth-gradient)"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <circle id="growth-marker"
+                        r="6"
+                        fill="#83d9b2"
+                        stroke="#ffffff"
+                        stroke-width="2"
+                        opacity="0"/>
+            </svg>
+
+            <div id="growth-tooltip" class="growth-tooltip">
+                <strong id="growth-date"></strong>
+                <span id="growth-count"></span>
+            </div>
+        </div>
+
+        <div class="growth-bottom">
+            <span>PAST 12 MONTHS</span>
+            <span>KEEP BUILDING. KEEP GROWING.</span>
+        </div>
+
+        <p id="growth-message" class="growth-message">
+            Loading contribution journey...
+        </p>
     </div>
-    <a href="https://github.com/humairaafsheen" target="_blank" rel="noopener">
-      Open GitHub ↗
-    </a>
-  </div>
-
-  <p class="graph-intro">
-    Every commit, every experiment, every little step forward.
-  </p>
-
-  <div class="activity-graph">
-    <img
-      src="https://github-readme-activity-graph.vercel.app/graph?username=humairaafsheen&bg_color=071411&color=b7f7d4&line=83d9b2&point=c5a6ff&area=true&hide_border=true&custom_title=My%20GitHub%20Activity&radius=8"
-      alt="GitHub contribution activity graph for Humaira Afsheen"
-      loading="lazy"
-    >
-  </div>
+</section>
 
   <div class="graph-footer">
     <span>LIVE PUBLIC GITHUB ACTIVITY</span>
