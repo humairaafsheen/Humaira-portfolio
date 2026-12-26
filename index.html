@@ -125,103 +125,71 @@
     </section>
 
    <section class="growth-section" id="growth-signal">
-    <div class="growth-heading">
-        <span class="section-label">03 / THE GROWTH SIGNAL</span>
-        <h2>The Growth Signal<span>.</span></h2>
-        <p>A little progress, captured in every contribution.</p>
-    </div>
-
-    <div class="growth-card">
-        <div class="growth-top">
-            <div>
-                <span class="growth-caption">TOTAL CONTRIBUTIONS</span>
-                <h3 id="growth-total">--</h3>
-            </div>
-            <span class="growth-status">
-                <span class="growth-dot"></span>
-                LIVE ACTIVITY
-            </span>
-        </div>
-
-        <div class="growth-graph-wrap">
-            <svg id="growth-graph"
-                 viewBox="0 0 900 180"
-                 preserveAspectRatio="none"
-                 role="img"
-                 aria-label="Interactive GitHub contribution activity line">
-
-                <defs>
-                    <linearGradient id="growth-gradient">
-                        <stop offset="0%" stop-color="#83d9b2"/>
-                        <stop offset="100%" stop-color="#c5a6ff"/>
-                    </linearGradient>
-
-                    <filter id="growth-glow">
-                        <feGaussianBlur stdDeviation="4"/>
-                    </filter>
-                </defs>
-
-                <path id="growth-glow-line"
-                      fill="none"
-                      stroke="url(#growth-gradient)"
-                      stroke-width="9"
-                      opacity="0.35"
-                      filter="url(#growth-glow)"/>
-
-                <path id="growth-line"
-                      fill="none"
-                      stroke="url(#growth-gradient)"
-                      stroke-width="3"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-
-                <circle id="growth-marker"
-                        r="6"
-                        fill="#83d9b2"
-                        stroke="#ffffff"
-                        stroke-width="2"
-                        opacity="0"/>
-            </svg>
-
-            <div id="growth-tooltip" class="growth-tooltip">
-                <strong id="growth-date"></strong>
-                <span id="growth-count"></span>
-            </div>
-        </div>
-
-        <div class="growth-bottom">
-            <span>PAST 12 MONTHS</span>
-            <span>KEEP BUILDING. KEEP GROWING.</span>
-        </div>
-
-        <p id="growth-message" class="growth-message">
-            Loading contribution journey...
-        </p>
-    </div>
-</section>
-
-  <div class="graph-footer">
-    <span>LIVE PUBLIC GITHUB ACTIVITY</span>
-    <span>BUILDING · LEARNING · GROWING ✳</span>
+  <div class="growth-heading">
+    <span class="section-label">03 / THE GROWTH SIGNAL</span>
+    <h2>The Growth Signal<span>.</span></h2>
+    <p>My coding journey, from the first contribution to today.</p>
   </div>
-</div>
 
-          <div class="github-stats">
-            <div><strong id="contributionTotal">—</strong><span>CONTRIBUTIONS · 12 MONTHS</span></div>
-            <div><strong id="activeDays">—</strong><span>DAYS ACTIVE</span></div>
-          </div>
-          <div class="graph-scroll">
-            <div class="month-labels" id="monthLabels"></div>
-            <div class="contribution-grid" id="contributionGrid"></div>
-            <div class="graph-tooltip" id="graphTooltip"></div>
-          </div>
-          <div class="graph-footer">
-            <span id="graphStatus">Loading GitHub activity…</span>
-            <span class="graph-legend">LESS <i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> MORE</span>
-          </div>
-        </div>
+  <div class="growth-card">
+    <div class="growth-top">
+      <div>
+        <span class="growth-caption">CONTRIBUTIONS SINCE THE BEGINNING</span>
+        <h3 id="growth-total">--</h3>
       </div>
-    </section>
+      <span class="growth-status">
+        <span class="growth-dot"></span>
+        LIVE ACTIVITY
+      </span>
+    </div>
+
+    <div class="growth-graph-wrap">
+      <svg id="growth-graph"
+           viewBox="0 0 900 190"
+           preserveAspectRatio="none"
+           role="img"
+           aria-label="Interactive daily GitHub contributions from the beginning to today">
+
+        <line x1="0" y1="35" x2="900" y2="35" class="growth-guide"/>
+        <line x1="0" y1="85" x2="900" y2="85" class="growth-guide"/>
+        <line x1="0" y1="135" x2="900" y2="135" class="growth-guide"/>
+
+        <path id="growth-glow-line"
+              fill="none"
+              stroke="#d8ffea"
+              stroke-width="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <path id="growth-line"
+              fill="none"
+              stroke="#d8ffea"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <circle id="growth-marker-halo" r="11" opacity="0"/>
+        <circle id="growth-marker" r="5" opacity="0"/>
+      </svg>
+
+      <div id="growth-tooltip" class="growth-tooltip">
+        <strong id="growth-date"></strong>
+        <span id="growth-count"></span>
+      </div>
+    </div>
+
+    <div id="growth-months" class="growth-months"></div>
+
+    <div class="growth-bottom">
+      <span id="growth-range">LOADING YOUR JOURNEY...</span>
+      <span>HOVER OR TOUCH THE LINE TO EXPLORE</span>
+    </div>
+
+    <p id="growth-message" class="growth-message">
+      Loading your contribution journey...
+    </p>
+  </div>
+</section>
 
     <section class="content-section section-wrap" id="mindset">
       <div class="section-index">04 / HOW I THINK <i></i> MY MINDSET</div>
