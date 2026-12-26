@@ -223,17 +223,17 @@ button{font:inherit;cursor:pointer}
   }
 }
 /* =================================
-   THE GROWTH SIGNAL
+   GROWTH SIGNAL — FOREST MINT THEME
 ================================= */
 
 .growth-section {
-    position: relative;
-    width: 100%;
-    padding: 90px 0;
+    width: min(1100px, 88%);
+    margin: 0 auto;
+    padding: 90px 0 70px;
 }
 
 .growth-heading {
-    margin-bottom: 35px;
+    margin-bottom: 32px;
 }
 
 .growth-heading .section-label {
@@ -251,28 +251,31 @@ button{font:inherit;cursor:pointer}
 }
 
 .growth-heading h2 span {
-    color: #83d9b2;
-    text-shadow: 0 0 18px rgba(131, 217, 178, 0.5);
+    color: #bff5d8;
+    text-shadow: 0 0 18px rgba(191, 245, 216, .35);
 }
 
 .growth-heading p {
-    color: rgba(255,255,255,0.58);
+    color: rgba(255,255,255,.58);
     font-size: 14px;
 }
 
 .growth-card {
     position: relative;
     padding: 30px;
-    border: 1px solid rgba(131,217,178,0.16);
+    border: 1px solid rgba(131,217,178,.18);
     border-radius: 18px;
-    background: rgba(255,255,255,0.025);
+    background: linear-gradient(
+        145deg,
+        rgba(17,49,35,.72),
+        rgba(7,20,17,.88)
+    );
     backdrop-filter: blur(12px);
-    transition: border-color 0.3s ease,
-                transform 0.3s ease;
+    transition: border-color .3s ease, transform .3s ease;
 }
 
 .growth-card:hover {
-    border-color: rgba(131,217,178,0.42);
+    border-color: rgba(191,245,216,.38);
     transform: translateY(-3px);
 }
 
@@ -287,38 +290,38 @@ button{font:inherit;cursor:pointer}
 .growth-caption {
     font-size: 10px;
     letter-spacing: 2px;
-    color: rgba(255,255,255,0.55);
+    color: rgba(255,255,255,.55);
 }
 
 .growth-top h3 {
     font-size: 38px;
     margin-top: 8px;
-    color: #83d9b2;
-    text-shadow: 0 0 15px rgba(131,217,178,0.35);
+    color: #bff5d8;
+    text-shadow: 0 0 16px rgba(191,245,216,.25);
 }
 
 .growth-status {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: #83d9b2;
     display: flex;
     align-items: center;
     gap: 8px;
+    color: #a9e9c7;
+    font-size: 10px;
+    letter-spacing: 1.5px;
 }
 
 .growth-dot {
     width: 7px;
     height: 7px;
-    background: #83d9b2;
+    background: #bff5d8;
     border-radius: 50%;
-    box-shadow: 0 0 12px #83d9b2;
+    box-shadow: 0 0 12px #bff5d8;
     animation: growthPulse 1.8s infinite;
 }
 
 @keyframes growthPulse {
     50% {
-        opacity: 0.35;
-        box-shadow: 0 0 3px #83d9b2;
+        opacity: .35;
+        box-shadow: 0 0 3px #bff5d8;
     }
 }
 
@@ -329,15 +332,47 @@ button{font:inherit;cursor:pointer}
 }
 
 #growth-graph {
+    display: block;
     width: 100%;
-    height: 180px;
+    height: 190px;
     overflow: visible;
     cursor: crosshair;
     touch-action: pan-y;
+    outline: none;
+}
+
+#growth-graph:focus-visible {
+    outline: 1px solid rgba(191,245,216,.5);
+    outline-offset: 7px;
+}
+
+.growth-guide {
+    stroke: rgba(191,245,216,.10);
+    stroke-width: 1;
+    stroke-dasharray: 3 7;
+}
+
+#growth-glow-line {
+    stroke: #d8ffea;
+    opacity: .30;
+    filter: drop-shadow(0 0 7px rgba(216,255,234,.45));
 }
 
 #growth-line {
-    transition: d 0.3s ease;
+    stroke: #d8ffea;
+    filter: drop-shadow(0 0 5px rgba(216,255,234,.35));
+}
+
+#growth-marker-halo {
+    fill: rgba(216,255,234,.18);
+    pointer-events: none;
+}
+
+#growth-marker {
+    fill: #effff5;
+    stroke: #b7f7d4;
+    stroke-width: 2;
+    pointer-events: none;
 }
 
 .growth-tooltip {
@@ -347,23 +382,42 @@ button{font:inherit;cursor:pointer}
     pointer-events: none;
     padding: 10px 14px;
     border-radius: 9px;
-    background: #111c1a;
-    border: 1px solid rgba(131,217,178,0.5);
-    box-shadow: 0 0 20px rgba(131,217,178,0.12);
+    background: rgba(7,20,17,.97);
+    border: 1px solid rgba(191,245,216,.4);
+    box-shadow: 0 8px 25px rgba(0,0,0,.3);
     color: white;
-    font-size: 11px;
+    font: 10px var(--mono);
     white-space: nowrap;
-    transform: translate(-50%, -110%);
+    transform: translate(-50%, calc(-100% - 14px));
 }
 
 .growth-tooltip strong {
     display: block;
-    color: #83d9b2;
+    color: #bff5d8;
     margin-bottom: 5px;
 }
 
 .growth-tooltip span {
-    color: rgba(255,255,255,0.75);
+    color: rgba(255,255,255,.72);
+}
+
+.growth-months {
+    position: relative;
+    height: 24px;
+    margin-top: 5px;
+    color: #91ad9d;
+    font: 9px var(--mono);
+}
+
+.growth-months span {
+    position: absolute;
+    top: 0;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.growth-months span:first-child {
+    transform: none;
 }
 
 .growth-bottom {
@@ -371,20 +425,23 @@ button{font:inherit;cursor:pointer}
     justify-content: space-between;
     gap: 12px;
     margin-top: 15px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(191,245,216,.10);
+    color: rgba(255,255,255,.48);
     font-size: 9px;
-    letter-spacing: 1.5px;
-    color: rgba(255,255,255,0.42);
+    letter-spacing: 1px;
 }
 
 .growth-message {
-    margin-top: 20px;
-    color: rgba(255,255,255,0.5);
+    margin-top: 18px;
+    color: rgba(255,255,255,.52);
     font-size: 11px;
+    line-height: 1.7;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .growth-section {
-        padding: 60px 0;
+        padding: 65px 0;
     }
 
     .growth-card {
@@ -392,11 +449,16 @@ button{font:inherit;cursor:pointer}
     }
 
     #growth-graph {
-        height: 135px;
+        height: 145px;
     }
 
     .growth-bottom {
+        flex-direction: column;
+        gap: 9px;
+        line-height: 1.6;
+    }
+
+    .growth-months {
         font-size: 8px;
-        letter-spacing: 0.7px;
     }
 }
